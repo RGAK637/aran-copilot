@@ -50,16 +50,16 @@ function TokenCell({
   canUnmask: boolean
   onUnmask: (token: string, label: string) => void
 }) {
-  if (!value) return <span className="text-slate-600">—</span>
+  if (!value) return <span className="text-ink-muted">—</span>
   return (
-    <span className="inline-flex items-center gap-1 font-mono text-[11px] text-slate-200">
+    <span className="inline-flex items-center gap-1 font-mono text-[11px] text-ink">
       <span>{value}</span>
       {canUnmask && (
         <button
           type="button"
           onClick={() => onUnmask(value, label)}
           title={`Audited unmask of ${label}`}
-          className="rounded border border-amber-500/40 bg-amber-500/10 p-0.5 text-amber-300 transition hover:bg-amber-500/25"
+          className="rounded border border-ochre-border bg-ochre-soft p-0.5 text-ochre-text transition hover:bg-surface-hover"
         >
           <Eye className="h-3 w-3" />
         </button>
@@ -94,71 +94,71 @@ export function CaseDetailView({
   return (
     <div className="space-y-5">
       {/* Case Overview Header */}
-      <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
+      <section className="rounded-xl border border-border-subtle bg-surface p-4 shadow-xs">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-mono text-sm font-bold text-sky-300">
+              <span className="font-mono text-sm font-bold text-accent-text">
                 {detail.case.case_id}
               </span>
               <RiskBadge score={detail.case.risk_score} />
-              <span className="rounded border border-slate-700 bg-slate-800 px-2 py-0.5 font-mono text-[11px] text-slate-200">
+              <span className="rounded-md border border-border-subtle bg-surface-subtle px-2 py-0.5 font-mono text-[11px] text-ink-secondary">
                 {detail.case.case_type}
               </span>
-              <span className="rounded border border-slate-700 bg-slate-800 px-2 py-0.5 text-[11px] text-slate-200">
+              <span className="rounded-md border border-border-subtle bg-surface-subtle px-2 py-0.5 text-[11px] text-ink-secondary">
                 {detail.case.status}
               </span>
               {detail.case.restricted && <RestrictedBadge />}
             </div>
-            <h2 className="mt-1.5 text-base font-semibold text-slate-100">
+            <h2 className="mt-1.5 text-base font-semibold text-ink">
               {detail.case.title}
             </h2>
             {detail.case.summary && (
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
+              <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary">
                 {detail.case.summary}
               </p>
             )}
           </div>
 
-          <div className="flex flex-col items-end gap-1 text-[11px] text-slate-400">
+          <div className="flex flex-col items-end gap-1 text-[11px] text-ink-muted">
             {detail.case.ring_id && (
               <div>
                 Ring:{' '}
-                <span className="font-mono text-violet-300">{detail.case.ring_id}</span>
+                <span className="font-mono text-plum-text">{detail.case.ring_id}</span>
               </div>
             )}
             {detail.case.dispute_id && (
               <div>
                 Dispute:{' '}
-                <span className="font-mono text-rose-300">{detail.case.dispute_id}</span>
+                <span className="font-mono text-clay-text">{detail.case.dispute_id}</span>
               </div>
             )}
             <div>
               Updated:{' '}
-              <span className="font-mono text-slate-300">{detail.case.updated_at}</span>
+              <span className="font-mono text-ink-secondary">{detail.case.updated_at}</span>
             </div>
           </div>
         </div>
       </section>
 
       {/* Ring Graph + Keyboard-Accessible Inspector */}
-      <section className="space-y-3 rounded-xl border border-slate-800 bg-slate-900/50 p-4">
+      <section className="space-y-3 rounded-xl border border-border-subtle bg-surface p-4 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Network className="h-4 w-4 text-violet-400" />
-            <h3 className="text-sm font-semibold text-slate-100">
+            <Network className="h-4 w-4 text-plum" />
+            <h3 className="text-sm font-semibold text-ink">
               Fraud Ring Graph &amp; Entity Inspector
             </h3>
           </div>
 
-          <div className="inline-flex rounded-lg border border-slate-800 bg-slate-950 p-0.5 text-[11px]">
+          <div className="inline-flex rounded-lg border border-border-subtle bg-surface-subtle p-0.5 text-[11px]">
             <button
               type="button"
               onClick={() => onToggleFullNetworkGraph(false)}
               className={`rounded-md px-2.5 py-1 font-medium transition ${
                 !fullNetworkGraphMode
-                  ? 'bg-sky-500/20 text-sky-200'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'bg-surface text-accent-text shadow-2xs'
+                  : 'text-ink-muted hover:text-ink'
               }`}
             >
               Case Ring ({detail.case.case_id})
@@ -168,8 +168,8 @@ export function CaseDetailView({
               onClick={() => onToggleFullNetworkGraph(true)}
               className={`rounded-md px-2.5 py-1 font-medium transition ${
                 fullNetworkGraphMode
-                  ? 'bg-sky-500/20 text-sky-200'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'bg-surface text-accent-text shadow-2xs'
+                  : 'text-ink-muted hover:text-ink'
               }`}
             >
               Full Network Graph
@@ -207,20 +207,20 @@ export function CaseDetailView({
       </section>
 
       {/* Masked Transactions */}
-      <section className="rounded-xl border border-slate-800 bg-slate-900/50 p-4">
+      <section className="rounded-xl border border-border-subtle bg-surface p-4 shadow-xs">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Receipt className="h-4 w-4 text-sky-400" />
-            <h3 className="text-sm font-semibold text-slate-100">
+            <Receipt className="h-4 w-4 text-accent" />
+            <h3 className="text-sm font-semibold text-ink">
               Masked Transactions ({detail.transactions.length})
             </h3>
           </div>
           {canUnmask ? (
-            <span className="text-[11px] text-amber-300">
+            <span className="text-[11px] text-ochre-text">
               Click <Eye className="inline h-3 w-3" /> on masked tokens for audited TokenVault unmask
             </span>
           ) : (
-            <span className="text-[11px] text-slate-400">
+            <span className="text-[11px] text-ink-muted">
               Masked identifiers only (unmask restricted to Fraud Lead / Compliance)
             </span>
           )}
@@ -232,7 +232,7 @@ export function CaseDetailView({
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400">
+                <tr className="border-b border-border-subtle text-[11px] uppercase tracking-wider text-ink-muted">
                   <th className="py-2 pr-3">Txn / Time</th>
                   <th className="py-2 pr-3">Amount</th>
                   <th className="py-2 pr-3">Method &amp; Instrument</th>
@@ -240,27 +240,27 @@ export function CaseDetailView({
                   <th className="py-2">Fraud Score &amp; Reasons</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/70">
+              <tbody className="divide-y divide-border-subtle">
                 {detail.transactions.map((txn) => {
                   const instrumentToken = txn.card_token || txn.payment_token
                   return (
                     <tr key={txn.txn_id} className="align-top">
                       <td className="py-2.5 pr-3">
-                        <div className="font-mono font-semibold text-sky-300">
+                        <div className="font-mono font-semibold text-accent-text">
                           {txn.txn_id}
                         </div>
-                        <div className="mt-0.5 font-mono text-[10px] text-slate-400">
+                        <div className="mt-0.5 font-mono text-[10px] text-ink-muted">
                           {txn.timestamp_utc}
                         </div>
-                        <div className="mt-0.5 font-mono text-[10px] text-emerald-300">
+                        <div className="mt-0.5 font-mono text-[10px] text-sage-text">
                           {txn.merchant_id}
                         </div>
                       </td>
-                      <td className="py-2.5 pr-3 font-mono font-medium text-slate-100">
+                      <td className="py-2.5 pr-3 font-mono font-medium text-ink">
                         {txn.currency} {txn.amount_inr.toLocaleString('en-IN')}
                       </td>
                       <td className="py-2.5 pr-3 space-y-1">
-                        <div className="font-mono text-[11px] uppercase text-slate-300">
+                        <div className="font-mono text-[11px] uppercase text-ink-secondary">
                           {txn.payment_method}
                           {txn.bin && txn.last4 ? ` (${txn.bin}••${txn.last4})` : ''}
                         </div>
@@ -277,7 +277,7 @@ export function CaseDetailView({
                       </td>
                       <td className="py-2.5 pr-3 space-y-1">
                         <div>
-                          <span className="text-[10px] text-slate-400">Cust: </span>
+                          <span className="text-[10px] text-ink-muted">Cust: </span>
                           <TokenCell
                             value={txn.customer_token || txn.customer_id}
                             label="Customer Token"
@@ -287,7 +287,7 @@ export function CaseDetailView({
                             }
                           />
                         </div>
-                        <div className="font-mono text-[10px] text-slate-400">
+                        <div className="font-mono text-[10px] text-ink-muted">
                           Dev: {txn.device_id || '—'}
                         </div>
                         <div className="flex flex-wrap items-center gap-2">
@@ -316,7 +316,7 @@ export function CaseDetailView({
                             {txn.reason_codes.map((rc) => (
                               <span
                                 key={rc}
-                                className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-slate-300"
+                                className="rounded bg-surface-subtle px-1.5 py-0.5 font-mono text-[10px] text-ink-secondary"
                               >
                                 {rc}
                               </span>
@@ -335,10 +335,10 @@ export function CaseDetailView({
 
       {/* Chargebacks + RBAC-filtered Documents + Similar Cases */}
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
-        <section className="rounded-xl border border-slate-800 bg-slate-900/50 p-4">
+        <section className="rounded-xl border border-border-subtle bg-surface p-4 shadow-xs">
           <div className="mb-3 flex items-center gap-2">
-            <FileText className="h-4 w-4 text-amber-400" />
-            <h3 className="text-sm font-semibold text-slate-100">
+            <FileText className="h-4 w-4 text-ochre" />
+            <h3 className="text-sm font-semibold text-ink">
               RBAC-Filtered Documents ({detail.documents.length})
             </h3>
           </div>
@@ -352,21 +352,21 @@ export function CaseDetailView({
                 return (
                   <div
                     key={doc.doc_id}
-                    className="rounded-lg border border-slate-800 bg-slate-950/60 p-3 text-xs"
+                    className="rounded-lg border border-border-subtle bg-surface-subtle/50 p-3 text-xs"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="font-mono font-semibold text-sky-300">
+                          <span className="font-mono font-semibold text-accent-text">
                             {doc.doc_id}
                           </span>
-                          <span className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-slate-300">
+                          <span className="rounded bg-surface px-1.5 py-0.5 font-mono text-[10px] text-ink-secondary">
                             {doc.doc_type}
                           </span>
                           {doc.untrusted_data && <UntrustedDataBadge />}
                           {doc.restricted && <RestrictedBadge />}
                         </div>
-                        <p className="mt-1 font-medium text-slate-200">
+                        <p className="mt-1 font-medium text-ink">
                           {doc.title || doc.source_path}
                         </p>
                       </div>
@@ -374,7 +374,7 @@ export function CaseDetailView({
                       <button
                         type="button"
                         onClick={() => toggleDoc(doc.doc_id)}
-                        className="inline-flex items-center gap-1 rounded border border-slate-700 bg-slate-800 px-2 py-0.5 text-[11px] text-slate-200 hover:bg-slate-700"
+                        className="inline-flex items-center gap-1 rounded-md border border-border-strong bg-surface px-2 py-0.5 text-[11px] text-ink-secondary hover:bg-surface-hover hover:text-ink"
                       >
                         {expanded ? (
                           <>
@@ -388,7 +388,7 @@ export function CaseDetailView({
                       </button>
                     </div>
 
-                    <p className={`mt-2 whitespace-pre-wrap text-[11px] leading-relaxed text-slate-300 ${expanded ? '' : 'line-clamp-3'}`}>
+                    <p className={`mt-2 whitespace-pre-wrap text-[11px] leading-relaxed text-ink-secondary ${expanded ? '' : 'line-clamp-3'}`}>
                       {doc.text}
                     </p>
                   </div>
@@ -400,8 +400,8 @@ export function CaseDetailView({
 
         <section className="space-y-4">
           {/* Linked Chargebacks */}
-          <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-4">
-            <h3 className="mb-2.5 text-sm font-semibold text-slate-100">
+          <div className="rounded-xl border border-border-subtle bg-surface p-4 shadow-xs">
+            <h3 className="mb-2.5 text-sm font-semibold text-ink">
               Linked Chargebacks ({detail.chargebacks.length})
             </h3>
             {detail.chargebacks.length === 0 ? (
@@ -411,20 +411,20 @@ export function CaseDetailView({
                 {detail.chargebacks.map((cb) => (
                   <div
                     key={cb.dispute_id}
-                    className="rounded-lg border border-slate-800 bg-slate-950/60 p-3 text-xs"
+                    className="rounded-lg border border-border-subtle bg-surface-subtle/50 p-3 text-xs"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-mono font-semibold text-rose-300">
+                      <span className="font-mono font-semibold text-clay-text">
                         {cb.dispute_id}
                       </span>
-                      <span className="rounded bg-slate-800 px-2 py-0.5 font-mono text-[11px] text-slate-200">
+                      <span className="rounded bg-surface px-2 py-0.5 font-mono text-[11px] text-ink-secondary">
                         {cb.status} {cb.outcome ? `(${cb.outcome})` : ''}
                       </span>
                     </div>
-                    <div className="mt-1 text-slate-300">
+                    <div className="mt-1 text-ink-secondary">
                       {cb.network} &bull; {cb.reason_code}: {cb.reason_desc}
                     </div>
-                    <div className="mt-1 flex flex-wrap gap-3 font-mono text-[11px] text-slate-400">
+                    <div className="mt-1 flex flex-wrap gap-3 font-mono text-[11px] text-ink-muted">
                       <span>
                         {cb.currency} {cb.amount_inr.toLocaleString('en-IN')}
                       </span>
@@ -435,7 +435,7 @@ export function CaseDetailView({
                         {cb.evidence_refs.map((ref) => (
                           <span
                             key={ref}
-                            className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-sky-200"
+                            className="rounded border border-accent-border bg-accent-soft px-1.5 py-0.5 font-mono text-[10px] text-accent-text"
                           >
                             {ref}
                           </span>
@@ -449,8 +449,8 @@ export function CaseDetailView({
           </div>
 
           {/* Similar Cases */}
-          <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-4">
-            <h3 className="mb-2.5 text-sm font-semibold text-slate-100">
+          <div className="rounded-xl border border-border-subtle bg-surface p-4 shadow-xs">
+            <h3 className="mb-2.5 text-sm font-semibold text-ink">
               Similar Historical Cases ({similarCases.length})
             </h3>
             {similarLoading ? (
@@ -471,19 +471,19 @@ export function CaseDetailView({
                     key={sc.case_id}
                     type="button"
                     onClick={() => onSelectCase(sc.case_id)}
-                    className="flex w-full items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-950/60 p-2.5 text-left text-xs transition hover:border-sky-500/50"
+                    className="flex w-full items-center justify-between gap-2 rounded-lg border border-border-subtle bg-surface-subtle/50 p-2.5 text-left text-xs transition hover:border-accent-border hover:bg-surface-subtle"
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono font-semibold text-sky-300">
+                        <span className="font-mono font-semibold text-accent-text">
                           {sc.case_id}
                         </span>
                         <RiskBadge score={sc.risk_score} />
                         {sc.restricted && <RestrictedBadge />}
                       </div>
-                      <p className="mt-0.5 truncate text-slate-200">{sc.title}</p>
+                      <p className="mt-0.5 truncate text-ink">{sc.title}</p>
                     </div>
-                    <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-400" />
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-ink-muted" />
                   </button>
                 ))}
               </div>

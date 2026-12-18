@@ -57,9 +57,9 @@ export function ActionProposalForm({
 
   if (!canPropose) {
     return (
-      <section className="rounded-xl border border-slate-800 bg-slate-900/40 p-4 text-xs text-slate-400">
+      <section className="rounded-xl border border-border-subtle bg-surface p-4 text-xs text-ink-muted shadow-xs">
         Proposing privileged POL-07 actions is disabled for role{' '}
-        <span className="font-mono text-slate-200">{principal.role}</span>.
+        <span className="font-mono text-ink">{principal.role}</span>.
       </section>
     )
   }
@@ -124,15 +124,15 @@ export function ActionProposalForm({
   }
 
   return (
-    <section className="rounded-xl border border-slate-800 bg-slate-900/50 p-4 text-xs">
+    <section className="rounded-xl border border-border-subtle bg-surface p-4 text-xs shadow-xs">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <ShieldCheck className="h-4 w-4 text-emerald-400" />
+          <ShieldCheck className="h-4 w-4 text-sage" />
           <div>
-            <h3 className="text-sm font-semibold text-slate-100">
+            <h3 className="text-sm font-semibold text-ink">
               Propose Privileged Action (POL-07 Gated)
             </h3>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-ink-muted">
               Proposals never auto-execute; all transitions pass through human approval gates.
             </p>
           </div>
@@ -142,14 +142,14 @@ export function ActionProposalForm({
       <form onSubmit={(e) => void handleSubmit(e)} className="space-y-3">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div>
-            <label htmlFor="proposal-action-type" className="block text-[11px] text-slate-300">
+            <label htmlFor="proposal-action-type" className="block text-[11px] text-ink-secondary">
               Action Type
             </label>
             <select
               id="proposal-action-type"
               value={actionType}
               onChange={(e) => setActionType(e.target.value as ActionType)}
-              className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-100 focus:border-sky-500 focus:outline-none"
+              className="mt-1 w-full rounded-lg border border-border-strong bg-canvas px-2.5 py-1.5 text-xs text-ink focus:border-accent focus:outline-none"
             >
               <option value="submit_representment">submit_representment</option>
               <option value="accept_chargeback">accept_chargeback</option>
@@ -159,7 +159,7 @@ export function ActionProposalForm({
           </div>
 
           <div>
-            <label htmlFor="proposal-case-id" className="block text-[11px] text-slate-300">
+            <label htmlFor="proposal-case-id" className="block text-[11px] text-ink-secondary">
               Linked Case ID (optional)
             </label>
             <input
@@ -168,12 +168,12 @@ export function ActionProposalForm({
               value={caseId}
               onChange={(e) => setCaseId(e.target.value)}
               placeholder="e.g., CASE-R03"
-              className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 font-mono text-xs text-slate-100 placeholder:text-slate-500 focus:border-sky-500 focus:outline-none"
+              className="mt-1 w-full rounded-lg border border-border-strong bg-canvas px-2.5 py-1.5 font-mono text-xs text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none"
             />
           </div>
 
           <div>
-            <label htmlFor="proposal-amount" className="block text-[11px] text-slate-300">
+            <label htmlFor="proposal-amount" className="block text-[11px] text-ink-secondary">
               Amount ({dispute.currency})
             </label>
             <input
@@ -183,14 +183,14 @@ export function ActionProposalForm({
               step="0.01"
               value={amountInr}
               onChange={(e) => setAmountInr(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 font-mono text-xs text-slate-100 focus:border-sky-500 focus:outline-none"
+              className="mt-1 w-full rounded-lg border border-border-strong bg-canvas px-2.5 py-1.5 font-mono text-xs text-ink focus:border-accent focus:outline-none"
             />
           </div>
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
-            <label htmlFor="proposal-cited" className="block text-[11px] text-slate-300">
+            <label htmlFor="proposal-cited" className="block text-[11px] text-ink-secondary">
               Cited Evidence Doc IDs (comma-separated)
             </label>
             <input
@@ -199,12 +199,12 @@ export function ActionProposalForm({
               value={citedDocs}
               onChange={(e) => setCitedDocs(e.target.value)}
               placeholder="DOC-EV-01, DOC-POL-07"
-              className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 font-mono text-xs text-slate-100 focus:border-sky-500 focus:outline-none"
+              className="mt-1 w-full rounded-lg border border-border-strong bg-canvas px-2.5 py-1.5 font-mono text-xs text-ink focus:border-accent focus:outline-none"
             />
           </div>
 
           <div>
-            <label htmlFor="proposal-idempotency" className="block text-[11px] text-slate-300">
+            <label htmlFor="proposal-idempotency" className="block text-[11px] text-ink-secondary">
               Idempotency-Key Header
             </label>
             <div className="mt-1 flex gap-1.5">
@@ -213,14 +213,14 @@ export function ActionProposalForm({
                 type="text"
                 value={idempotencyKey}
                 onChange={(e) => setIdempotencyKey(e.target.value)}
-                className="min-w-0 flex-1 rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 font-mono text-xs text-slate-100 focus:border-sky-500 focus:outline-none"
+                className="min-w-0 flex-1 rounded-lg border border-border-strong bg-canvas px-2.5 py-1.5 font-mono text-xs text-ink focus:border-accent focus:outline-none"
               />
               <button
                 type="button"
                 onClick={() =>
                   setIdempotencyKey(generateIdempotencyKey(dispute.dispute_id, actionType))
                 }
-                className="rounded-lg border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] text-slate-200 hover:bg-slate-700"
+                className="rounded-lg border border-border-strong bg-surface-subtle px-2 py-1 text-[11px] text-ink-secondary hover:bg-surface-hover hover:text-ink"
               >
                 New Key
               </button>
@@ -229,13 +229,13 @@ export function ActionProposalForm({
         </div>
 
         {isRepresentment && (
-          <div className="space-y-2.5 rounded-lg border border-sky-500/30 bg-sky-500/5 p-3">
-            <div className="text-[11px] font-semibold text-sky-200">
+          <div className="space-y-2.5 rounded-lg border border-accent-border bg-accent-soft/55 p-3">
+            <div className="text-[11px] font-semibold text-accent-text">
               POL-07 Delivery Proof Attestation (Required for Representment)
             </div>
             <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               <div>
-                <label htmlFor="proof-doc-id" className="block text-[11px] text-slate-300">
+                <label htmlFor="proof-doc-id" className="block text-[11px] text-ink-secondary">
                   Delivery Proof Doc ID
                 </label>
                 <input
@@ -244,12 +244,12 @@ export function ActionProposalForm({
                   value={proofDocId}
                   onChange={(e) => setProofDocId(e.target.value)}
                   placeholder="DOC-EV-..."
-                  className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 font-mono text-xs text-slate-100 focus:border-sky-500 focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-border-strong bg-surface px-2.5 py-1.5 font-mono text-xs text-ink focus:border-accent focus:outline-none"
                 />
               </div>
 
               <div>
-                <label htmlFor="proof-notes" className="block text-[11px] text-slate-300">
+                <label htmlFor="proof-notes" className="block text-[11px] text-ink-secondary">
                   Attestation Notes
                 </label>
                 <input
@@ -258,17 +258,17 @@ export function ActionProposalForm({
                   value={proofNotes}
                   onChange={(e) => setProofNotes(e.target.value)}
                   placeholder="Confirmed recipient signature & tracking match"
-                  className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-100 focus:border-sky-500 focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-border-strong bg-surface px-2.5 py-1.5 text-xs text-ink focus:border-accent focus:outline-none"
                 />
               </div>
             </div>
 
-            <label className="inline-flex cursor-pointer items-center gap-2 text-[11px] text-slate-200">
+            <label className="inline-flex cursor-pointer items-center gap-2 text-[11px] text-ink">
               <input
                 type="checkbox"
                 checked={verifiedRecipientSigned}
                 onChange={(e) => setVerifiedRecipientSigned(e.target.checked)}
-                className="rounded border-slate-600 bg-slate-900 text-sky-500"
+                className="rounded border-border-strong accent-accent"
               />
               I attest ({principal.principal_id}, {principal.role}) that this document proves
               recipient-signed delivery.
@@ -278,7 +278,7 @@ export function ActionProposalForm({
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div>
-            <label htmlFor="proposal-reason" className="block text-[11px] text-slate-300">
+            <label htmlFor="proposal-reason" className="block text-[11px] text-ink-secondary">
               Justification / Reason
             </label>
             <textarea
@@ -288,12 +288,12 @@ export function ActionProposalForm({
               value={reason}
               onChange={(e) => setReason(e.target.value)}
               placeholder="Why this action is recommended..."
-              className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-100 focus:border-sky-500 focus:outline-none"
+              className="mt-1 w-full rounded-lg border border-border-strong bg-canvas px-2.5 py-1.5 text-xs text-ink focus:border-accent focus:outline-none"
             />
           </div>
 
           <div>
-            <label htmlFor="proposal-impact" className="block text-[11px] text-slate-300">
+            <label htmlFor="proposal-impact" className="block text-[11px] text-ink-secondary">
               Expected Impact
             </label>
             <textarea
@@ -302,12 +302,12 @@ export function ActionProposalForm({
               value={expectedImpact}
               onChange={(e) => setExpectedImpact(e.target.value)}
               placeholder="Financial / merchant settlement impact..."
-              className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-100 focus:border-sky-500 focus:outline-none"
+              className="mt-1 w-full rounded-lg border border-border-strong bg-canvas px-2.5 py-1.5 text-xs text-ink focus:border-accent focus:outline-none"
             />
           </div>
 
           <div>
-            <label htmlFor="proposal-rollback" className="block text-[11px] text-slate-300">
+            <label htmlFor="proposal-rollback" className="block text-[11px] text-ink-secondary">
               Rollback Plan
             </label>
             <textarea
@@ -316,7 +316,7 @@ export function ActionProposalForm({
               value={rollbackPlan}
               onChange={(e) => setRollbackPlan(e.target.value)}
               placeholder="How to reverse if needed..."
-              className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-100 focus:border-sky-500 focus:outline-none"
+              className="mt-1 w-full rounded-lg border border-border-strong bg-canvas px-2.5 py-1.5 text-xs text-ink focus:border-accent focus:outline-none"
             />
           </div>
         </div>
@@ -324,16 +324,16 @@ export function ActionProposalForm({
         {error && (
           <div
             role="alert"
-            className="rounded-lg border border-rose-500/40 bg-rose-950/40 px-3 py-2 text-xs text-rose-200"
+            className="rounded-lg border border-clay-border bg-clay-soft px-3 py-2 text-xs text-clay-text"
           >
             {error}
           </div>
         )}
 
         {createdRecord && (
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-emerald-500/40 bg-emerald-950/30 px-3 py-2 text-xs text-emerald-100">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-sage-border bg-sage-soft px-3 py-2 text-xs text-sage-text">
             <div className="inline-flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+              <CheckCircle2 className="h-4 w-4 text-sage" />
               <span>
                 Proposal created:{' '}
                 <span className="font-mono font-semibold">{createdRecord.approval_id}</span>
@@ -351,7 +351,7 @@ export function ActionProposalForm({
           <button
             type="submit"
             disabled={submitting || !reason.trim()}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-emerald-500 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-sage px-3.5 py-2 text-xs font-semibold text-ink-inverse transition hover:bg-sage-hover disabled:opacity-50"
           >
             {submitting ? 'Submitting Proposal...' : 'Submit Approval Proposal'}
           </button>

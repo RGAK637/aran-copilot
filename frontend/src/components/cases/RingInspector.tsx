@@ -58,12 +58,12 @@ export function RingInspector({
   return (
     <section
       aria-label="Keyboard-accessible ring entity and edge inspector"
-      className="flex flex-col rounded-xl border border-slate-800 bg-slate-900/50"
+      className="flex flex-col rounded-xl border border-border-subtle bg-surface"
     >
-      <div className="border-b border-slate-800 p-3">
+      <div className="border-b border-border-subtle p-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h4 className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-200">
-            <Layers className="h-3.5 w-3.5 text-sky-400" />
+          <h4 className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink">
+            <Layers className="h-3.5 w-3.5 text-accent" />
             Ring Inspector (Keyboard Accessible)
           </h4>
           {graph.rings.length > 0 && (
@@ -71,7 +71,7 @@ export function RingInspector({
               {graph.rings.map((ring) => (
                 <span
                   key={ring.ring_id}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-violet-500/40 bg-violet-500/10 px-2 py-0.5 font-mono text-[10px] text-violet-200"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-plum-border bg-plum-soft px-2 py-0.5 font-mono text-[10px] text-plum-text"
                 >
                   {ring.ring_id} &bull; {ring.lifecycle_status}
                   <RiskBadge score={ring.ring_risk_score} />
@@ -95,10 +95,10 @@ export function RingInspector({
               role="tab"
               aria-selected={tab === item.id}
               onClick={() => setTab(item.id)}
-              className={`rounded-md border px-2.5 py-1 text-[11px] font-medium transition ${
+              className={`rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
                 tab === item.id
-                  ? 'border-sky-500/50 bg-sky-500/15 text-sky-200'
-                  : 'border-slate-800 bg-slate-950/60 text-slate-400 hover:text-slate-200'
+                  ? 'border-accent-border bg-accent-soft text-accent-text'
+                  : 'border-border-subtle bg-surface-subtle/60 text-ink-muted hover:text-ink'
               }`}
             >
               {item.label}
@@ -107,11 +107,11 @@ export function RingInspector({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 divide-y divide-slate-800 lg:grid-cols-2 lg:divide-x lg:divide-y-0">
+      <div className="grid grid-cols-1 divide-y divide-border-subtle lg:grid-cols-2 lg:divide-x lg:divide-y-0">
         <div className="max-h-64 space-y-1 overflow-y-auto p-2.5">
           {tab === 'nodes' &&
             (ringNodes.length === 0 ? (
-              <p className="p-2 text-xs text-slate-400">No ring nodes in this graph.</p>
+              <p className="p-2 text-xs text-ink-muted">No ring nodes in this graph.</p>
             ) : (
               ringNodes.map((node) => {
                 const active = selectedNode?.node_id === node.node_id
@@ -122,21 +122,21 @@ export function RingInspector({
                     onClick={() => onSelectNode(node.node_id)}
                     className={`flex w-full items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 text-left text-xs transition ${
                       active
-                        ? 'border-sky-500/60 bg-sky-500/10 text-sky-100'
-                        : 'border-slate-800/80 bg-slate-950/50 text-slate-300 hover:border-slate-700'
+                        ? 'border-accent-border bg-accent-soft text-ink'
+                        : 'border-border-subtle bg-surface-subtle/40 text-ink-secondary hover:border-border-strong hover:bg-surface-subtle'
                     }`}
                   >
                     <div className="min-w-0">
-                      <span className="mr-1.5 rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] uppercase text-slate-300">
+                      <span className="mr-1.5 rounded bg-surface-subtle px-1.5 py-0.5 font-mono text-[10px] uppercase text-ink-secondary">
                         {node.entity_type}
                       </span>
                       <span className="truncate font-mono text-[11px]">{node.entity_id}</span>
                     </div>
                     <div className="flex shrink-0 items-center gap-1.5">
                       {node.risk_flag && (
-                        <AlertTriangle className="h-3.5 w-3.5 text-rose-400" aria-label="Risk flagged" />
+                        <AlertTriangle className="h-3.5 w-3.5 text-clay" aria-label="Risk flagged" />
                       )}
-                      <span className="font-mono text-[10px] text-slate-400">deg:{node.degree}</span>
+                      <span className="font-mono text-[10px] text-ink-muted">deg:{node.degree}</span>
                     </div>
                   </button>
                 )
@@ -145,25 +145,25 @@ export function RingInspector({
 
           {tab === 'edges' &&
             (graph.edges.length === 0 ? (
-              <p className="p-2 text-xs text-slate-400">No relationships recorded.</p>
+              <p className="p-2 text-xs text-ink-muted">No relationships recorded.</p>
             ) : (
               graph.edges.map((edge, idx) => (
                 <button
                   key={`${edge.src_id}-${edge.dst_id}-${idx}`}
                   type="button"
                   onClick={() => onSelectNode(edge.src_id)}
-                  className="flex w-full flex-col rounded-lg border border-slate-800/80 bg-slate-950/50 px-2.5 py-1.5 text-left text-[11px] text-slate-300 transition hover:border-slate-700"
+                  className="flex w-full flex-col rounded-lg border border-border-subtle bg-surface-subtle/40 px-2.5 py-1.5 text-left text-[11px] text-ink-secondary transition hover:border-border-strong hover:bg-surface-subtle"
                 >
                   <div className="flex items-center gap-1.5 font-mono">
-                    <GitBranch className="h-3 w-3 text-sky-400" />
-                    <span className="text-slate-100">{edge.src_entity_id}</span>
-                    <span className="rounded bg-slate-800 px-1 text-[10px] text-sky-300">
+                    <GitBranch className="h-3 w-3 text-accent" />
+                    <span className="text-ink">{edge.src_entity_id}</span>
+                    <span className="rounded bg-accent-soft px-1 text-[10px] text-accent-text">
                       {edge.relation}
                     </span>
-                    <span className="text-slate-100">{edge.dst_entity_id}</span>
+                    <span className="text-ink">{edge.dst_entity_id}</span>
                   </div>
                   {edge.evidence && (
-                    <span className="mt-0.5 text-[10px] text-slate-400">{edge.evidence}</span>
+                    <span className="mt-0.5 text-[10px] text-ink-muted">{edge.evidence}</span>
                   )}
                 </button>
               ))
@@ -171,7 +171,7 @@ export function RingInspector({
 
           {tab === 'non_ring' &&
             (graph.non_ring_entities.length === 0 ? (
-              <p className="p-2 text-xs text-slate-400">No non-ring contrast entities.</p>
+              <p className="p-2 text-xs text-ink-muted">No non-ring contrast entities.</p>
             ) : (
               graph.non_ring_entities.map((node) => {
                 const active = selectedNode?.node_id === node.node_id
@@ -182,17 +182,17 @@ export function RingInspector({
                     onClick={() => onSelectNode(node.node_id)}
                     className={`flex w-full items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 text-left text-xs transition ${
                       active
-                        ? 'border-sky-500/60 bg-sky-500/10 text-sky-100'
-                        : 'border-slate-800/80 bg-slate-950/50 text-slate-300 hover:border-slate-700'
+                        ? 'border-accent-border bg-accent-soft text-ink'
+                        : 'border-border-subtle bg-surface-subtle/40 text-ink-secondary hover:border-border-strong hover:bg-surface-subtle'
                     }`}
                   >
                     <div>
-                      <span className="mr-1.5 rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] uppercase text-slate-300">
+                      <span className="mr-1.5 rounded bg-surface-subtle px-1.5 py-0.5 font-mono text-[10px] uppercase text-ink-secondary">
                         {node.entity_type}
                       </span>
                       <span className="font-mono text-[11px]">{node.entity_id}</span>
                     </div>
-                    <span className="font-mono text-[10px] text-slate-400">deg:{node.degree}</span>
+                    <span className="font-mono text-[10px] text-ink-muted">deg:{node.degree}</span>
                   </button>
                 )
               })
@@ -204,14 +204,14 @@ export function RingInspector({
             <div className="space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <span className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] uppercase text-sky-300">
+                  <span className="rounded bg-accent-soft px-1.5 py-0.5 font-mono text-[10px] uppercase text-accent-text">
                     {selectedNode.entity_type}
                   </span>
-                  <div className="mt-1 break-all font-mono text-xs font-semibold text-slate-100">
+                  <div className="mt-1 break-all font-mono text-xs font-semibold text-ink">
                     {selectedNode.entity_id}
                   </div>
                   {selectedNode.label && selectedNode.label !== selectedNode.entity_id && (
-                    <div className="text-[11px] text-slate-400">{selectedNode.label}</div>
+                    <div className="text-[11px] text-ink-muted">{selectedNode.label}</div>
                   )}
                 </div>
                 {canUnmask && onRequestUnmask && isUnmaskableToken(selectedNode.entity_id) && (
@@ -223,46 +223,46 @@ export function RingInspector({
                         `${selectedNode.entity_type.toUpperCase()} Entity Token`,
                       )
                     }
-                    className="rounded-md border border-amber-500/40 bg-amber-500/15 px-2 py-1 text-[11px] font-medium text-amber-200 hover:bg-amber-500/25"
+                    className="rounded-lg border border-ochre-border bg-ochre-soft px-2 py-1 text-[11px] font-medium text-ochre-text transition hover:bg-surface-hover"
                   >
                     Audited Unmask
                   </button>
                 )}
               </div>
 
-              <div className="grid grid-cols-2 gap-2 rounded-lg border border-slate-800 bg-slate-950/60 p-2 text-[11px]">
+              <div className="grid grid-cols-2 gap-2 rounded-lg border border-border-subtle bg-surface-subtle/60 p-2 text-[11px]">
                 <div>
-                  <span className="text-slate-400">Degree:</span>{' '}
-                  <span className="font-mono text-slate-200">{selectedNode.degree}</span>
+                  <span className="text-ink-muted">Degree:</span>{' '}
+                  <span className="font-mono text-ink">{selectedNode.degree}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400">Ring ID:</span>{' '}
-                  <span className="font-mono text-slate-200">{selectedNode.ring_id || 'non-ring'}</span>
+                  <span className="text-ink-muted">Ring ID:</span>{' '}
+                  <span className="font-mono text-ink">{selectedNode.ring_id || 'non-ring'}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400">Risk Flag:</span>{' '}
-                  <span className="font-mono text-slate-200">{String(selectedNode.risk_flag)}</span>
+                  <span className="text-ink-muted">Risk Flag:</span>{' '}
+                  <span className="font-mono text-ink">{String(selectedNode.risk_flag)}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400">Case ID:</span>{' '}
-                  <span className="font-mono text-slate-200">{selectedNode.case_id || '—'}</span>
+                  <span className="text-ink-muted">Case ID:</span>{' '}
+                  <span className="font-mono text-ink">{selectedNode.case_id || '—'}</span>
                 </div>
               </div>
 
               <div>
-                <div className="mb-1 text-[11px] font-medium text-slate-300">
+                <div className="mb-1 text-[11px] font-medium text-ink-secondary">
                   Connected Edges ({connectedEdges.length})
                 </div>
                 {connectedEdges.length === 0 ? (
-                  <p className="text-[11px] text-slate-500">No edges attached to this node.</p>
+                  <p className="text-[11px] text-ink-muted">No edges attached to this node.</p>
                 ) : (
                   <ul className="max-h-28 space-y-1 overflow-y-auto text-[11px]">
                     {connectedEdges.map((e, i) => (
                       <li
                         key={`${e.src_id}-${e.dst_id}-${i}`}
-                        className="rounded border border-slate-800/80 bg-slate-950/50 px-2 py-1 font-mono text-[10px] text-slate-300"
+                        className="rounded-md border border-border-subtle bg-surface-subtle/50 px-2 py-1 font-mono text-[10px] text-ink-secondary"
                       >
-                        {e.src_entity_id} &rarr; <span className="text-sky-300">{e.relation}</span> &rarr;{' '}
+                        {e.src_entity_id} &rarr; <span className="text-accent-text">{e.relation}</span> &rarr;{' '}
                         {e.dst_entity_id}
                       </li>
                     ))}
@@ -271,7 +271,7 @@ export function RingInspector({
               </div>
             </div>
           ) : (
-            <p className="text-slate-400">Select an entity to inspect details.</p>
+            <p className="text-ink-muted">Select an entity to inspect details.</p>
           )}
         </div>
       </div>

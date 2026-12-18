@@ -1,4 +1,4 @@
-# AranPay — AI-Powered Payment Fraud and Dispute Operations Copilot
+# Aran Copilot — AI-Powered Payment Fraud and Dispute Operations Copilot
 
 An end-to-end prototype copilot for payment fraud triage, fraud-ring correlation, chargeback representment drafting, and dual-approved privileged actions with strict PII/PCI masking boundaries.
 
@@ -9,7 +9,7 @@ See [docs/specs/stack.md](docs/specs/stack.md) for the technology choices, hybri
 ## Project Layout
 
 ```text
-AranPay/
+aran-copilot/
 ├── .env.example          # Environment variable template (copy to .env)
 ├── .gitignore            # Protects .env, *.db, .venv/, node_modules/
 ├── README.md
@@ -80,7 +80,7 @@ AranPay/
 
 ### 1. Environment Variables
 
-Copy `.env.example` to `.env` in `AranPay/` and set your keys:
+Copy `.env.example` to `.env` in `aran-copilot/` and set your keys:
 
 ```powershell
 Copy-Item .env.example .env

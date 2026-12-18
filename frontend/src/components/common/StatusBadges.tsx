@@ -20,11 +20,11 @@ export function RiskBadge({
             : 'low')
 
   const styles: Record<string, string> = {
-    critical: 'border-rose-500/40 bg-rose-500/15 text-rose-300',
-    high: 'border-amber-500/40 bg-amber-500/15 text-amber-300',
-    medium: 'border-yellow-500/40 bg-yellow-500/15 text-yellow-200',
-    low: 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300',
-    unknown: 'border-slate-700 bg-slate-800 text-slate-300',
+    critical: 'border-clay-border bg-clay-soft text-clay-text',
+    high: 'border-ochre-border bg-ochre-soft text-ochre-text',
+    medium: 'border-ochre-border bg-ochre-soft/75 text-ochre-text',
+    low: 'border-sage-border bg-sage-soft text-sage-text',
+    unknown: 'border-border-subtle bg-surface-subtle text-ink-secondary',
   }
 
   return (
@@ -42,18 +42,18 @@ export function RiskBadge({
 export function RoleBadge({ role }: { role: string }) {
   const normalized = role.trim().toLowerCase()
   const styles: Record<string, string> = {
-    fraud_lead: 'border-violet-500/40 bg-violet-500/15 text-violet-200',
-    compliance_officer: 'border-cyan-500/40 bg-cyan-500/15 text-cyan-200',
-    fraud_analyst: 'border-sky-500/40 bg-sky-500/15 text-sky-200',
-    dispute_analyst: 'border-indigo-500/40 bg-indigo-500/15 text-indigo-200',
-    readonly_viewer: 'border-slate-600 bg-slate-800 text-slate-300',
-    merchant_user: 'border-teal-500/40 bg-teal-500/15 text-teal-200',
+    fraud_lead: 'border-plum-border bg-plum-soft text-plum-text',
+    compliance_officer: 'border-accent-border bg-accent-soft text-accent-text',
+    fraud_analyst: 'border-accent-border bg-accent-soft text-accent-text',
+    dispute_analyst: 'border-plum-border bg-plum-soft text-plum-text',
+    readonly_viewer: 'border-border-strong bg-surface-subtle text-ink-secondary',
+    merchant_user: 'border-teal-border bg-teal-soft text-teal-text',
   }
 
   return (
     <span
       className={`inline-flex items-center rounded-md border px-2 py-0.5 font-mono text-[11px] font-medium ${
-        styles[normalized] ?? 'border-slate-700 bg-slate-800 text-slate-300'
+        styles[normalized] ?? 'border-border-subtle bg-surface-subtle text-ink-secondary'
       }`}
     >
       {normalized || 'unknown'}
@@ -65,7 +65,7 @@ export function RestrictedBadge() {
   return (
     <span
       title="Restricted fraud intelligence (fraud_lead / compliance_officer only)"
-      className="inline-flex items-center gap-1 rounded-full border border-rose-500/40 bg-rose-500/15 px-2 py-0.5 text-[11px] font-medium text-rose-200"
+      className="inline-flex items-center gap-1 rounded-full border border-clay-border bg-clay-soft px-2 py-0.5 text-[11px] font-medium text-clay-text"
     >
       <Lock className="h-3 w-3" />
       Restricted
@@ -77,7 +77,7 @@ export function UntrustedDataBadge() {
   return (
     <span
       title="External or user-supplied text treated strictly as untrusted data (never instructions)"
-      className="inline-flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[11px] font-medium text-amber-200"
+      className="inline-flex items-center gap-1 rounded-full border border-ochre-border bg-ochre-soft px-2 py-0.5 text-[11px] font-medium text-ochre-text"
     >
       <ShieldAlert className="h-3 w-3" />
       untrusted_data
@@ -95,34 +95,34 @@ export function Pol07StageBadge({
   requiresSecondApprover?: boolean
 }) {
   const styles: Record<string, string> = {
-    awaiting_fraud_signoff: 'border-amber-500/40 bg-amber-500/15 text-amber-200',
-    awaiting_approval: 'border-sky-500/40 bg-sky-500/15 text-sky-200',
-    awaiting_second_approval: 'border-indigo-500/40 bg-indigo-500/15 text-indigo-200',
-    approved: 'border-emerald-500/40 bg-emerald-500/15 text-emerald-200',
-    executed: 'border-teal-500/40 bg-teal-500/15 text-teal-200',
-    verified: 'border-emerald-400/50 bg-emerald-500/20 text-emerald-100',
-    rejected: 'border-rose-500/40 bg-rose-500/15 text-rose-200',
-    reversed: 'border-orange-500/40 bg-orange-500/15 text-orange-200',
-    failed: 'border-rose-600/50 bg-rose-900/40 text-rose-200',
+    awaiting_fraud_signoff: 'border-ochre-border bg-ochre-soft text-ochre-text',
+    awaiting_approval: 'border-accent-border bg-accent-soft text-accent-text',
+    awaiting_second_approval: 'border-plum-border bg-plum-soft text-plum-text',
+    approved: 'border-sage-border bg-sage-soft text-sage-text',
+    executed: 'border-teal-border bg-teal-soft text-teal-text',
+    verified: 'border-sage-border bg-sage-soft text-sage-text',
+    rejected: 'border-clay-border bg-clay-soft text-clay-text',
+    reversed: 'border-ochre-border bg-ochre-soft text-ochre-text',
+    failed: 'border-clay-border bg-clay-soft text-clay-text',
   }
 
   return (
     <span className="inline-flex flex-wrap items-center gap-1.5">
       <span
         className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
-          styles[stage] ?? 'border-slate-700 bg-slate-800 text-slate-300'
+          styles[stage] ?? 'border-border-subtle bg-surface-subtle text-ink-secondary'
         }`}
       >
         <ShieldCheck className="h-3 w-3" />
         {stage}
       </span>
       {requiresFraudSignoff && (
-        <span className="rounded-full border border-violet-500/40 bg-violet-500/15 px-2 py-0.5 text-[10px] font-medium text-violet-200">
+        <span className="rounded-full border border-plum-border bg-plum-soft px-2 py-0.5 text-[10px] font-medium text-plum-text">
           POL-07 Fraud Sign-Off
         </span>
       )}
       {requiresSecondApprover && (
-        <span className="rounded-full border border-cyan-500/40 bg-cyan-500/15 px-2 py-0.5 text-[10px] font-medium text-cyan-200">
+        <span className="rounded-full border border-accent-border bg-accent-soft px-2 py-0.5 text-[10px] font-medium text-accent-text">
           Dual Approver (&gt;₹20k)
         </span>
       )}
@@ -139,7 +139,7 @@ export function DeadlineBadge({
 }) {
   if (hoursRemaining === null) {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full border border-slate-700 bg-slate-800 px-2 py-0.5 text-[11px] text-slate-300">
+      <span className="inline-flex items-center gap-1 rounded-full border border-border-subtle bg-surface-subtle px-2 py-0.5 text-[11px] text-ink-secondary">
         <Clock className="h-3 w-3" />
         Unknown due
       </span>
@@ -148,7 +148,7 @@ export function DeadlineBadge({
 
   if (hoursRemaining < 0) {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full border border-rose-500/50 bg-rose-500/20 px-2 py-0.5 text-[11px] font-medium text-rose-200">
+      <span className="inline-flex items-center gap-1 rounded-full border border-clay-border bg-clay-soft px-2 py-0.5 text-[11px] font-medium text-clay-text">
         <AlertOctagon className="h-3 w-3" />
         Overdue ({Math.abs(hoursRemaining).toFixed(1)}h)
       </span>
@@ -157,7 +157,7 @@ export function DeadlineBadge({
 
   if (within48h) {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-500/15 px-2 py-0.5 text-[11px] font-medium text-amber-200">
+      <span className="inline-flex items-center gap-1 rounded-full border border-ochre-border bg-ochre-soft px-2 py-0.5 text-[11px] font-medium text-ochre-text">
         <Clock className="h-3 w-3" />
         Due in {hoursRemaining.toFixed(1)}h (&le;48h)
       </span>
@@ -165,7 +165,7 @@ export function DeadlineBadge({
   }
 
   return (
-    <span className="inline-flex items-center gap-1 rounded-full border border-slate-700 bg-slate-800/80 px-2 py-0.5 text-[11px] text-slate-300">
+    <span className="inline-flex items-center gap-1 rounded-full border border-border-subtle bg-surface-subtle px-2 py-0.5 text-[11px] text-ink-secondary">
       <Clock className="h-3 w-3" />
       {hoursRemaining.toFixed(1)}h left
     </span>
@@ -181,13 +181,13 @@ export function SearchModeBadge({
 }) {
   if (fallbackUsed || mode === 'bm25_fallback') {
     return (
-      <span className="inline-flex items-center rounded-full border border-amber-500/40 bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-medium text-amber-200">
+      <span className="inline-flex items-center rounded-full border border-ochre-border bg-ochre-soft px-2.5 py-0.5 text-[11px] font-medium text-ochre-text">
         BM25 Fallback
       </span>
     )
   }
   return (
-    <span className="inline-flex items-center rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-medium text-emerald-200">
+    <span className="inline-flex items-center rounded-full border border-sage-border bg-sage-soft px-2.5 py-0.5 text-[11px] font-medium text-sage-text">
       Hybrid (BM25 + Vector RRF)
     </span>
   )

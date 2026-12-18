@@ -1,6 +1,6 @@
-# AranPay Copilot — Technology Stack & Design Choices
+# Aran Copilot — Technology Stack & Design Choices
 
-**Workspace:** `C:\Users\rgak2\Desktop\poc\AranPay`  
+**Workspace:** `C:\Users\rgak2\Desktop\poc\aran-copilot`  
 **Phase 1 Goal:** Build a small, working end-to-end AI Fraud & Dispute Operations Copilot on a connected synthetic dataset before expanding to full security/resilience/CI-CD verification.
 
 ---
@@ -81,10 +81,10 @@ Hybrid search powers policy lookup, past-case similarity, and dispute evidence a
 
 ---
 
-## 5. Planned Project Layout (`C:\Users\rgak2\Desktop\poc\AranPay`)
+## 5. Planned Project Layout (`C:\Users\rgak2\Desktop\poc\aran-copilot`)
 
 ```text
-AranPay/
+aran-copilot/
 ├── .env                          # OpenAI API key & local config (never committed)
 ├── data/
 │   ├── raw/                      # Connected synthetic scenario (before masking)

@@ -36,24 +36,24 @@ export function CaseList({ cases, selectedCaseId, onSelectCase }: CaseListProps)
   }, [cases, query, typeFilter, statusFilter])
 
   return (
-    <section className="flex flex-col rounded-xl border border-slate-800 bg-slate-900/50">
-      <div className="border-b border-slate-800 p-3">
+    <section className="flex flex-col rounded-xl border border-border-subtle bg-surface shadow-xs">
+      <div className="border-b border-border-subtle p-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-300">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-secondary">
             Case Queue ({filtered.length}/{cases.length})
           </h2>
         </div>
 
         <div className="mt-2.5 space-y-2">
           <div className="relative">
-            <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-slate-500" />
+            <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-ink-muted" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Filter by case, ring, dispute..."
               aria-label="Filter cases"
-              className="w-full rounded-lg border border-slate-700 bg-slate-950 py-1.5 pl-8 pr-2.5 text-xs text-slate-100 placeholder:text-slate-500 focus:border-sky-500 focus:outline-none"
+              className="w-full rounded-lg border border-border-strong bg-canvas py-1.5 pl-8 pr-2.5 text-xs text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none"
             />
           </div>
 
@@ -62,7 +62,7 @@ export function CaseList({ cases, selectedCaseId, onSelectCase }: CaseListProps)
               value={typeFilter}
               onChange={(e) => setTypeFilter(e.target.value)}
               aria-label="Filter by case type"
-              className="rounded-lg border border-slate-700 bg-slate-950 px-2 py-1 text-[11px] text-slate-200 focus:border-sky-500 focus:outline-none"
+              className="rounded-lg border border-border-strong bg-canvas px-2 py-1 text-[11px] text-ink focus:border-accent focus:outline-none"
             >
               <option value="all">All types</option>
               <option value="fraud_ring">fraud_ring</option>
@@ -74,7 +74,7 @@ export function CaseList({ cases, selectedCaseId, onSelectCase }: CaseListProps)
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
               aria-label="Filter by case status"
-              className="rounded-lg border border-slate-700 bg-slate-950 px-2 py-1 text-[11px] text-slate-200 focus:border-sky-500 focus:outline-none"
+              className="rounded-lg border border-border-strong bg-canvas px-2 py-1 text-[11px] text-ink focus:border-accent focus:outline-none"
             >
               <option value="all">All statuses</option>
               {statuses.map((st) => (
@@ -102,30 +102,30 @@ export function CaseList({ cases, selectedCaseId, onSelectCase }: CaseListProps)
                 key={item.case_id}
                 type="button"
                 onClick={() => onSelectCase(item.case_id)}
-                className={`w-full rounded-lg border p-2.5 text-left transition ${
+                className={`w-full rounded-xl border p-2.5 text-left transition ${
                   selected
-                    ? 'border-sky-500/60 bg-sky-500/10'
-                    : 'border-slate-800/90 bg-slate-950/50 hover:border-slate-700 hover:bg-slate-800/50'
+                    ? 'border-accent-border bg-accent-soft'
+                    : 'border-border-subtle bg-surface-subtle/40 hover:border-border-strong hover:bg-surface-subtle'
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-1.5">
-                  <span className="font-mono text-xs font-semibold text-sky-300">
+                  <span className="font-mono text-xs font-semibold text-accent-text">
                     {item.case_id}
                   </span>
                   <RiskBadge score={item.risk_score} />
                 </div>
-                <p className="mt-1 line-clamp-2 text-xs font-medium text-slate-100">
+                <p className="mt-1 line-clamp-2 text-xs font-medium text-ink">
                   {item.title}
                 </p>
                 <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[10px]">
-                  <span className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-slate-300">
+                  <span className="rounded bg-surface-subtle px-1.5 py-0.5 font-mono text-ink-secondary">
                     {item.case_type}
                   </span>
-                  <span className="rounded bg-slate-800 px-1.5 py-0.5 text-slate-300">
+                  <span className="rounded bg-surface-subtle px-1.5 py-0.5 text-ink-secondary">
                     {item.status}
                   </span>
                   {item.ring_id && (
-                    <span className="rounded bg-violet-500/15 px-1.5 py-0.5 font-mono text-violet-200">
+                    <span className="rounded bg-plum-soft px-1.5 py-0.5 font-mono text-plum-text">
                       {item.ring_id}
                     </span>
                   )}

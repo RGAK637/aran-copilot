@@ -97,13 +97,13 @@ export function UnmaskModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="unmask-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-overlay p-4 backdrop-blur-[2px]"
     >
-      <div className="w-full max-w-md rounded-xl border border-slate-700 bg-slate-900 shadow-2xl">
-        <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3">
+      <div className="w-full max-w-md rounded-xl border border-border-strong bg-surface shadow-xl">
+        <div className="flex items-center justify-between border-b border-border-subtle px-4 py-3">
           <div className="flex items-center gap-2">
-            <Lock className="h-4 w-4 text-amber-400" />
-            <h3 id="unmask-modal-title" className="text-sm font-semibold text-slate-100">
+            <Lock className="h-4 w-4 text-ochre" />
+            <h3 id="unmask-modal-title" className="text-sm font-semibold text-ink">
               Audited TokenVault Unmask
             </h3>
           </div>
@@ -111,16 +111,16 @@ export function UnmaskModal({
             type="button"
             onClick={onClose}
             aria-label="Close unmask modal"
-            className="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-slate-100"
+            className="rounded-lg p-1 text-ink-muted hover:bg-surface-subtle hover:text-ink"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         <div className="space-y-4 p-4">
-          <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-100">
+          <div className="rounded-lg border border-ochre-border bg-ochre-soft p-3 text-xs text-ochre-text">
             <div className="flex items-start gap-2">
-              <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+              <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-ochre" />
               <p>
                 Every unmask request is permanently recorded in the append-only audit log
                 (actor, role, token, case, and justification). Cleared values auto-hide after{' '}
@@ -129,42 +129,42 @@ export function UnmaskModal({
             </div>
           </div>
 
-          <div className="rounded-lg border border-slate-800 bg-slate-950/70 p-3 text-xs">
-            <div className="text-slate-400">{tokenLabel}</div>
-            <div className="mt-1 font-mono text-sky-300">{tokenValue}</div>
-            <div className="mt-1 text-[11px] text-slate-500">
-              Case: <span className="font-mono text-slate-300">{caseId || '—'}</span>
+          <div className="rounded-lg border border-border-subtle bg-surface-subtle/60 p-3 text-xs">
+            <div className="text-ink-muted">{tokenLabel}</div>
+            <div className="mt-1 font-mono text-accent-text">{tokenValue}</div>
+            <div className="mt-1 text-[11px] text-ink-muted">
+              Case: <span className="font-mono text-ink-secondary">{caseId || '—'}</span>
               {disputeId ? (
                 <>
                   {' '}
-                  &bull; Dispute: <span className="font-mono text-slate-300">{disputeId}</span>
+                  &bull; Dispute: <span className="font-mono text-ink-secondary">{disputeId}</span>
                 </>
               ) : null}
             </div>
           </div>
 
           {result ? (
-            <div className="space-y-3 rounded-lg border border-emerald-500/40 bg-emerald-950/30 p-3.5">
+            <div className="space-y-3 rounded-lg border border-sage-border bg-sage-soft p-3.5">
               <div className="flex items-center justify-between text-xs">
-                <span className="inline-flex items-center gap-1.5 font-medium text-emerald-300">
+                <span className="inline-flex items-center gap-1.5 font-medium text-sage-text">
                   <Eye className="h-3.5 w-3.5" />
                   Clear Value (Auto-clears in {secondsLeft}s)
                 </span>
                 <button
                   type="button"
                   onClick={() => setResult(null)}
-                  className="inline-flex items-center gap-1 rounded border border-slate-700 bg-slate-800 px-2 py-0.5 text-[11px] text-slate-200 hover:bg-slate-700"
+                  className="inline-flex items-center gap-1 rounded-md border border-border-strong bg-surface px-2 py-0.5 text-[11px] text-ink-secondary hover:bg-surface-hover"
                 >
                   <EyeOff className="h-3 w-3" />
                   Hide Now
                 </button>
               </div>
-              <div className="break-all rounded border border-emerald-500/30 bg-slate-950 px-3 py-2 font-mono text-sm font-semibold text-emerald-100">
+              <div className="break-all rounded-md border border-sage-border bg-surface px-3 py-2 font-mono text-sm font-semibold text-ink">
                 {result.clear_value}
               </div>
-              <div className="text-[11px] text-slate-400">
+              <div className="text-[11px] text-ink-muted">
                 Audit Event ID:{' '}
-                <span className="font-mono text-slate-200">{result.audit_event_id}</span>
+                <span className="font-mono text-ink-secondary">{result.audit_event_id}</span>
               </div>
             </div>
           ) : (
@@ -172,9 +172,9 @@ export function UnmaskModal({
               <div>
                 <label
                   htmlFor="unmask-reason-input"
-                  className="block text-xs font-medium text-slate-200"
+                  className="block text-xs font-medium text-ink"
                 >
-                  Justification / Audit Reason <span className="text-rose-400">*</span>
+                  Justification / Audit Reason <span className="text-clay">*</span>
                 </label>
                 <textarea
                   id="unmask-reason-input"
@@ -183,12 +183,12 @@ export function UnmaskModal({
                   value={reason}
                   onChange={(e) => setReason(e.target.value)}
                   placeholder="e.g., Verify cardholder/entity ownership for POL-07 escalation"
-                  className="mt-1.5 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-100 placeholder:text-slate-500 focus:border-sky-500 focus:outline-none"
+                  className="mt-1.5 w-full rounded-lg border border-border-strong bg-canvas px-3 py-2 text-xs text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none"
                 />
               </div>
 
               {error && (
-                <p role="alert" className="rounded-lg border border-rose-500/40 bg-rose-950/40 px-3 py-2 text-xs text-rose-200">
+                <p role="alert" className="rounded-lg border border-clay-border bg-clay-soft px-3 py-2 text-xs text-clay-text">
                   {error}
                 </p>
               )}
@@ -197,14 +197,14 @@ export function UnmaskModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-700"
+                  className="rounded-lg border border-border-strong bg-surface-subtle px-3 py-1.5 text-xs font-medium text-ink-secondary hover:bg-surface-hover hover:text-ink"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting || !reason.trim()}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-semibold text-slate-950 transition hover:bg-amber-500 disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-ochre px-3 py-1.5 text-xs font-semibold text-ink-inverse transition hover:bg-ochre-hover disabled:opacity-50"
                 >
                   <Eye className="h-3.5 w-3.5" />
                   {submitting ? 'Unmasking...' : 'Reveal Clear Value'}

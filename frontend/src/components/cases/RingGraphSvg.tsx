@@ -17,15 +17,51 @@ interface PositionedNode {
 const HUB_TYPES = new Set(['device', 'subnet', 'ip', 'card', 'upi', 'wallet'])
 
 const ENTITY_COLORS: Record<string, { fill: string; stroke: string; text: string }> = {
-  device: { fill: '#312e81', stroke: '#818cf8', text: '#e0e7ff' },
-  subnet: { fill: '#4c1d95', stroke: '#a78bfa', text: '#ede9fe' },
-  ip: { fill: '#3b0764', stroke: '#c084fc', text: '#f3e8ff' },
-  card: { fill: '#7c2d12', stroke: '#fb923c', text: '#ffedd5' },
-  upi: { fill: '#713f12', stroke: '#facc15', text: '#fef9c3' },
-  wallet: { fill: '#701a75', stroke: '#e879f9', text: '#fae8ff' },
-  customer: { fill: '#0c4a6e', stroke: '#38bdf8', text: '#e0f2fe' },
-  merchant: { fill: '#064e3b', stroke: '#34d399', text: '#d1fae5' },
-  dispute: { fill: '#881337', stroke: '#fb7185', text: '#ffe4e6' },
+  device: {
+    fill: 'var(--graph-device-fill)',
+    stroke: 'var(--graph-device-stroke)',
+    text: 'var(--graph-device-text)',
+  },
+  subnet: {
+    fill: 'var(--graph-subnet-fill)',
+    stroke: 'var(--graph-subnet-stroke)',
+    text: 'var(--graph-subnet-text)',
+  },
+  ip: {
+    fill: 'var(--graph-ip-fill)',
+    stroke: 'var(--graph-ip-stroke)',
+    text: 'var(--graph-ip-text)',
+  },
+  card: {
+    fill: 'var(--graph-card-fill)',
+    stroke: 'var(--graph-card-stroke)',
+    text: 'var(--graph-card-text)',
+  },
+  upi: {
+    fill: 'var(--graph-upi-fill)',
+    stroke: 'var(--graph-upi-stroke)',
+    text: 'var(--graph-upi-text)',
+  },
+  wallet: {
+    fill: 'var(--graph-wallet-fill)',
+    stroke: 'var(--graph-wallet-stroke)',
+    text: 'var(--graph-wallet-text)',
+  },
+  customer: {
+    fill: 'var(--graph-customer-fill)',
+    stroke: 'var(--graph-customer-stroke)',
+    text: 'var(--graph-customer-text)',
+  },
+  merchant: {
+    fill: 'var(--graph-merchant-fill)',
+    stroke: 'var(--graph-merchant-stroke)',
+    text: 'var(--graph-merchant-text)',
+  },
+  dispute: {
+    fill: 'var(--graph-dispute-fill)',
+    stroke: 'var(--graph-dispute-stroke)',
+    text: 'var(--graph-dispute-text)',
+  },
 }
 
 function layoutNodes(nodes: GraphNode[]): PositionedNode[] {
@@ -90,42 +126,42 @@ export function RingGraphSvg({ graph, selectedNodeId, onSelectNode }: RingGraphS
 
   return (
     <div className="space-y-4">
-      <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-3">
+      <div className="rounded-xl border border-border-subtle bg-surface-subtle/60 p-3">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div className="font-medium text-slate-200">
+          <div className="font-medium text-ink">
             Entity &amp; Shared-Hub Ring Graph ({ringNodes.length} ring nodes, {visibleEdges.length} edges)
           </div>
-          <div className="flex flex-wrap items-center gap-2 text-[10px] text-slate-400">
+          <div className="flex flex-wrap items-center gap-2.5 text-[10px] text-ink-muted">
             <span className="inline-flex items-center gap-1">
-              <span className="h-2.5 w-2.5 rounded-full bg-indigo-400" /> Shared Hub
+              <span className="h-2.5 w-2.5 rounded-full bg-plum" /> Shared Hub
             </span>
             <span className="inline-flex items-center gap-1">
-              <span className="h-2.5 w-2.5 rounded-full bg-sky-400" /> Customer
+              <span className="h-2.5 w-2.5 rounded-full bg-accent" /> Customer
             </span>
             <span className="inline-flex items-center gap-1">
-              <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" /> Merchant
+              <span className="h-2.5 w-2.5 rounded-full bg-sage" /> Merchant
             </span>
             <span className="inline-flex items-center gap-1">
-              <span className="h-2.5 w-2.5 rounded-full bg-rose-400" /> Dispute / Flagged
+              <span className="h-2.5 w-2.5 rounded-full bg-clay" /> Dispute / Flagged
             </span>
           </div>
         </div>
 
         {ringNodes.length === 0 ? (
-          <div className="py-10 text-center text-xs text-slate-400">
+          <div className="py-10 text-center text-xs text-ink-muted">
             No structural ring nodes detected for this case. Inspect Non-Ring Contrast Entities below.
           </div>
         ) : (
           <svg
             viewBox="0 0 720 420"
-            className="h-[340px] w-full rounded-lg border border-slate-800/70 bg-slate-950"
+            className="h-[340px] w-full rounded-lg border border-border-subtle bg-canvas"
             role="img"
             aria-label="Fraud ring entity relationship graph"
           >
             <defs>
               <radialGradient id="ring-bg" cx="50%" cy="50%" r="55%">
-                <stop offset="0%" stopColor="#1e1b4b" stopOpacity="0.28" />
-                <stop offset="100%" stopColor="#020617" stopOpacity="0" />
+                <stop offset="0%" stopColor="var(--graph-bg-center)" stopOpacity="1" />
+                <stop offset="100%" stopColor="transparent" stopOpacity="0" />
               </radialGradient>
             </defs>
             <rect width="720" height="420" fill="url(#ring-bg)" />
@@ -143,16 +179,16 @@ export function RingGraphSvg({ graph, selectedNodeId, onSelectNode }: RingGraphS
                     y1={src.y}
                     x2={dst.x}
                     y2={dst.y}
-                    stroke={highlighted ? '#38bdf8' : '#334155'}
-                    strokeWidth={highlighted ? 2.2 : 1.2}
-                    strokeOpacity={highlighted ? 0.95 : 0.65}
+                    stroke={highlighted ? 'var(--graph-edge-active)' : 'var(--graph-edge)'}
+                    strokeWidth={highlighted ? 2.2 : 1.25}
+                    strokeOpacity={highlighted ? 0.95 : 0.75}
                   />
                   {highlighted && (
                     <text
                       x={(src.x + dst.x) / 2}
                       y={(src.y + dst.y) / 2 - 4}
                       textAnchor="middle"
-                      fill="#bae6fd"
+                      fill="var(--graph-edge-label)"
                       fontSize="9"
                       fontFamily="monospace"
                     >
@@ -185,7 +221,7 @@ export function RingGraphSvg({ graph, selectedNodeId, onSelectNode }: RingGraphS
                     <circle
                       r={radius + 5}
                       fill="none"
-                      stroke="#f43f5e"
+                      stroke="var(--clay)"
                       strokeWidth="1.5"
                       strokeDasharray="3 2"
                     />
@@ -194,14 +230,14 @@ export function RingGraphSvg({ graph, selectedNodeId, onSelectNode }: RingGraphS
                     <circle
                       r={radius + 8}
                       fill="none"
-                      stroke="#38bdf8"
+                      stroke="var(--accent)"
                       strokeWidth="2"
                     />
                   )}
                   <circle
                     r={radius}
                     fill={palette.fill}
-                    stroke={isSelected ? '#7dd3fc' : palette.stroke}
+                    stroke={isSelected ? 'var(--accent)' : palette.stroke}
                     strokeWidth={isSelected ? 2.5 : 1.75}
                   />
                   <text
@@ -217,7 +253,7 @@ export function RingGraphSvg({ graph, selectedNodeId, onSelectNode }: RingGraphS
                   <text
                     y={radius + 13}
                     textAnchor="middle"
-                    fill="#cbd5e1"
+                    fill="var(--graph-label)"
                     fontSize="9.5"
                     fontFamily="monospace"
                   >
@@ -230,18 +266,18 @@ export function RingGraphSvg({ graph, selectedNodeId, onSelectNode }: RingGraphS
         )}
       </div>
 
-      <div className="rounded-xl border border-slate-800 bg-slate-900/40 p-3">
+      <div className="rounded-xl border border-border-subtle bg-surface-subtle/50 p-3">
         <div className="flex items-center justify-between">
-          <h4 className="text-xs font-semibold text-slate-200">
+          <h4 className="text-xs font-semibold text-ink">
             Non-Ring Contrast Entities ({graph.non_ring_entities.length})
           </h4>
-          <span className="text-[11px] text-slate-400">
+          <span className="text-[11px] text-ink-muted">
             Isolated / benign entities excluded from detected rings
           </span>
         </div>
 
         {graph.non_ring_entities.length === 0 ? (
-          <p className="mt-2 text-xs text-slate-400">
+          <p className="mt-2 text-xs text-ink-muted">
             All entities in this view belong to a detected structural ring.
           </p>
         ) : (
@@ -255,11 +291,11 @@ export function RingGraphSvg({ graph, selectedNodeId, onSelectNode }: RingGraphS
                   onClick={() => onSelectNode(entity.node_id)}
                   className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs transition ${
                     selected
-                      ? 'border-sky-500/60 bg-sky-500/15 text-sky-100'
-                      : 'border-slate-800 bg-slate-950/70 text-slate-300 hover:border-slate-700'
+                      ? 'border-accent-border bg-accent-soft text-accent-text'
+                      : 'border-border-subtle bg-surface text-ink-secondary hover:border-border-strong hover:text-ink'
                   }`}
                 >
-                  <span className="rounded bg-slate-800 px-1 py-0.5 font-mono text-[10px] uppercase text-slate-300">
+                  <span className="rounded bg-surface-subtle px-1 py-0.5 font-mono text-[10px] uppercase text-ink-secondary">
                     {entity.entity_type}
                   </span>
                   <span className="font-mono text-[11px]">{entity.entity_id}</span>

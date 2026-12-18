@@ -63,12 +63,12 @@ export function ApprovalsPage({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-900/60 p-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border-subtle bg-surface p-4 shadow-xs">
         <div>
-          <h2 className="text-sm font-semibold text-slate-100">
+          <h2 className="text-sm font-semibold text-ink">
             Privileged Approvals Lifecycle Queue ({filtered.length}/{mergedApprovals.length})
           </h2>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-ink-muted">
             POL-07 fraud sign-off &bull; dual-approver (&gt;₹20,000) &bull; execute &bull; verify &bull; reverse
           </p>
         </div>
@@ -80,14 +80,14 @@ export function ApprovalsPage({
             onChange={(e) => setCaseFilter(e.target.value)}
             placeholder="Filter case / dispute / target..."
             aria-label="Filter approvals by case, dispute, or target"
-            className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-100 placeholder:text-slate-500 focus:border-sky-500 focus:outline-none"
+            className="rounded-lg border border-border-strong bg-canvas px-2.5 py-1.5 text-xs text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none"
           />
 
           <select
             value={stageFilter}
             onChange={(e) => setStageFilter(e.target.value)}
             aria-label="Filter approvals by stage"
-            className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-100 focus:border-sky-500 focus:outline-none"
+            className="rounded-lg border border-border-strong bg-canvas px-2.5 py-1.5 text-xs text-ink focus:border-accent focus:outline-none"
           >
             <option value="all">All stages</option>
             {stages.map((st) => (
@@ -103,7 +103,7 @@ export function ApprovalsPage({
               setOverrides({})
               approvalsState.reload()
             }}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs text-slate-200 hover:bg-slate-700"
+            className="inline-flex items-center gap-1 rounded-lg border border-border-strong bg-surface-subtle px-2.5 py-1.5 text-xs text-ink-secondary hover:bg-surface-hover hover:text-ink"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             Refresh

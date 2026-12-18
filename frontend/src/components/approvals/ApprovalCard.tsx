@@ -91,21 +91,21 @@ export function ApprovalCard({
   }
 
   return (
-    <article className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 text-xs">
+    <article className="rounded-xl border border-border-subtle bg-surface p-4 text-xs shadow-xs">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-mono text-sm font-semibold text-sky-300">
+            <span className="font-mono text-sm font-semibold text-accent-text">
               {record.action_type}
             </span>
-            <span className="rounded border border-slate-700 bg-slate-800 px-2 py-0.5 font-mono text-[11px] text-slate-200">
+            <span className="rounded-md border border-border-subtle bg-surface-subtle px-2 py-0.5 font-mono text-[11px] text-ink-secondary">
               target: {record.target || record.dispute_id || record.case_id}
             </span>
-            <span className="font-mono font-semibold text-slate-100">
+            <span className="font-mono font-semibold text-ink">
               {record.currency} {Number(record.amount_inr).toLocaleString('en-IN')}
             </span>
           </div>
-          <div className="mt-1 font-mono text-[10px] text-slate-400">
+          <div className="mt-1 font-mono text-[10px] text-ink-muted">
             ID: {record.approval_id}
             {record.case_id ? ` • Case: ${record.case_id}` : ''}
             {record.dispute_id ? ` • Dispute: ${record.dispute_id}` : ''}
@@ -119,80 +119,80 @@ export function ApprovalCard({
         />
       </div>
 
-      <div className="mt-3 grid grid-cols-1 gap-2 rounded-lg border border-slate-800 bg-slate-950/60 p-3 sm:grid-cols-3">
+      <div className="mt-3 grid grid-cols-1 gap-2 rounded-lg border border-border-subtle bg-surface-subtle/55 p-3 sm:grid-cols-3">
         <div>
-          <div className="text-[10px] uppercase tracking-wider text-slate-400">Reason</div>
-          <p className="mt-0.5 text-slate-200">{record.reason || '—'}</p>
+          <div className="text-[10px] uppercase tracking-wider text-ink-muted">Reason</div>
+          <p className="mt-0.5 text-ink">{record.reason || '—'}</p>
         </div>
         <div>
-          <div className="text-[10px] uppercase tracking-wider text-slate-400">
+          <div className="text-[10px] uppercase tracking-wider text-ink-muted">
             Expected Impact
           </div>
-          <p className="mt-0.5 text-slate-300">{record.expected_impact || '—'}</p>
+          <p className="mt-0.5 text-ink-secondary">{record.expected_impact || '—'}</p>
         </div>
         <div>
-          <div className="text-[10px] uppercase tracking-wider text-slate-400">
+          <div className="text-[10px] uppercase tracking-wider text-ink-muted">
             Rollback Plan
           </div>
-          <p className="mt-0.5 text-slate-300">{record.rollback_plan || '—'}</p>
+          <p className="mt-0.5 text-ink-secondary">{record.rollback_plan || '—'}</p>
         </div>
       </div>
 
       {/* Audit Trail */}
-      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-slate-400">
+      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-ink-muted">
         <span>
-          Proposed: <span className="font-mono text-slate-200">{record.requested_by}</span> (
+          Proposed: <span className="font-mono text-ink">{record.requested_by}</span> (
           {record.requested_role})
         </span>
         {record.fraud_signoff_by && (
           <span>
             Fraud Sign-Off:{' '}
-            <span className="font-mono text-violet-200">{record.fraud_signoff_by}</span>
+            <span className="font-mono text-plum-text">{record.fraud_signoff_by}</span>
           </span>
         )}
         {record.approved_by && (
           <span>
-            Approved: <span className="font-mono text-emerald-200">{record.approved_by}</span>
+            Approved: <span className="font-mono text-sage-text">{record.approved_by}</span>
           </span>
         )}
         {record.second_approver_by && (
           <span>
             2nd Approver:{' '}
-            <span className="font-mono text-cyan-200">{record.second_approver_by}</span>
+            <span className="font-mono text-accent-text">{record.second_approver_by}</span>
           </span>
         )}
         {record.executed_at && (
           <span>
-            Executed: <span className="font-mono text-teal-200">{record.executed_at}</span>
+            Executed: <span className="font-mono text-teal-text">{record.executed_at}</span>
           </span>
         )}
         {record.verified_by && (
           <span>
-            Verified: <span className="font-mono text-emerald-200">{record.verified_by}</span>
+            Verified: <span className="font-mono text-sage-text">{record.verified_by}</span>
           </span>
         )}
         {record.rejected_by && (
-          <span className="text-rose-300">
+          <span className="text-clay-text">
             Rejected by {record.rejected_by}: {record.rejection_reason}
           </span>
         )}
         {record.reversed_by && (
-          <span className="text-amber-300">
+          <span className="text-ochre-text">
             Reversed by {record.reversed_by}: {record.reversal_reason}
           </span>
         )}
       </div>
 
       {record.evidence && (
-        <div className="mt-2 text-[11px] text-slate-400">
-          Evidence: <span className="font-mono text-sky-300">{record.evidence}</span>
+        <div className="mt-2 text-[11px] text-ink-muted">
+          Evidence: <span className="font-mono text-accent-text">{record.evidence}</span>
         </div>
       )}
 
       {error && (
         <div
           role="alert"
-          className="mt-3 rounded-lg border border-rose-500/40 bg-rose-950/40 px-3 py-2 text-xs text-rose-200"
+          className="mt-3 rounded-lg border border-clay-border bg-clay-soft px-3 py-2 text-xs text-clay-text"
         >
           {error}
         </div>
@@ -200,7 +200,7 @@ export function ApprovalCard({
 
       {/* Lifecycle Controls */}
       {(canFraudSignoff || canApprove || canReject || canExecute || canVerify || canReverse) && (
-        <div className="mt-3 space-y-2.5 border-t border-slate-800 pt-3">
+        <div className="mt-3 space-y-2.5 border-t border-border-subtle pt-3">
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {(canFraudSignoff || canApprove || canVerify) && (
               <input
@@ -209,7 +209,7 @@ export function ApprovalCard({
                 onChange={(e) => setComment(e.target.value)}
                 placeholder="Optional sign-off / approval / verification notes..."
                 aria-label="Approval comment or verification notes"
-                className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-100 placeholder:text-slate-500 focus:border-sky-500 focus:outline-none"
+                className="rounded-lg border border-border-strong bg-canvas px-2.5 py-1.5 text-xs text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none"
               />
             )}
 
@@ -224,7 +224,7 @@ export function ApprovalCard({
                     : 'Mandatory rejection reason...'
                 }
                 aria-label="Mandatory rejection or reversal reason"
-                className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-100 placeholder:text-slate-500 focus:border-sky-500 focus:outline-none"
+                className="rounded-lg border border-border-strong bg-canvas px-2.5 py-1.5 text-xs text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none"
               />
             )}
           </div>
@@ -239,7 +239,7 @@ export function ApprovalCard({
                     apiClient.grantFraudSignoff(token, record.approval_id, comment),
                   )
                 }
-                className="inline-flex items-center gap-1 rounded-lg bg-violet-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-violet-500 disabled:opacity-50"
+                className="inline-flex items-center gap-1 rounded-lg bg-plum px-3 py-1.5 text-xs font-semibold text-ink-inverse transition hover:bg-plum-hover disabled:opacity-50"
               >
                 <ShieldCheck className="h-3.5 w-3.5" />
                 {busyAction === 'fraud-signoff' ? 'Signing Off...' : 'Grant Fraud Sign-Off'}
@@ -255,7 +255,7 @@ export function ApprovalCard({
                     apiClient.approveAction(token, record.approval_id, comment),
                   )
                 }
-                className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500 disabled:opacity-50"
+                className="inline-flex items-center gap-1 rounded-lg bg-sage px-3 py-1.5 text-xs font-semibold text-ink-inverse transition hover:bg-sage-hover disabled:opacity-50"
               >
                 <Check className="h-3.5 w-3.5" />
                 {busyAction === 'approve'
@@ -275,7 +275,7 @@ export function ApprovalCard({
                     apiClient.executeApproval(token, record.approval_id),
                   )
                 }
-                className="inline-flex items-center gap-1 rounded-lg bg-sky-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-500 disabled:opacity-50"
+                className="inline-flex items-center gap-1 rounded-lg bg-accent px-3 py-1.5 text-xs font-semibold text-ink-inverse transition hover:bg-accent-hover disabled:opacity-50"
               >
                 <Play className="h-3.5 w-3.5" />
                 {busyAction === 'execute' ? 'Executing...' : 'Execute Action'}
@@ -291,7 +291,7 @@ export function ApprovalCard({
                     apiClient.verifyApproval(token, record.approval_id, comment),
                   )
                 }
-                className="inline-flex items-center gap-1 rounded-lg bg-teal-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-teal-500 disabled:opacity-50"
+                className="inline-flex items-center gap-1 rounded-lg bg-teal px-3 py-1.5 text-xs font-semibold text-ink-inverse transition hover:bg-teal-hover disabled:opacity-50"
               >
                 <CheckCheck className="h-3.5 w-3.5" />
                 {busyAction === 'verify' ? 'Verifying...' : 'Verify Execution'}
@@ -307,7 +307,7 @@ export function ApprovalCard({
                     apiClient.rejectAction(token, record.approval_id, reasonInput.trim()),
                   )
                 }
-                className="inline-flex items-center gap-1 rounded-lg border border-rose-500/40 bg-rose-900/40 px-3 py-1.5 text-xs font-semibold text-rose-100 hover:bg-rose-800/60 disabled:opacity-50"
+                className="inline-flex items-center gap-1 rounded-lg border border-clay-border bg-clay-soft px-3 py-1.5 text-xs font-semibold text-clay-text transition hover:bg-surface-hover disabled:opacity-50"
               >
                 <Ban className="h-3.5 w-3.5" />
                 {busyAction === 'reject' ? 'Rejecting...' : 'Reject'}
@@ -323,7 +323,7 @@ export function ApprovalCard({
                     apiClient.reverseApproval(token, record.approval_id, reasonInput.trim()),
                   )
                 }
-                className="inline-flex items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-900/40 px-3 py-1.5 text-xs font-semibold text-amber-100 hover:bg-amber-800/60 disabled:opacity-50"
+                className="inline-flex items-center gap-1 rounded-lg border border-ochre-border bg-ochre-soft px-3 py-1.5 text-xs font-semibold text-ochre-text transition hover:bg-surface-hover disabled:opacity-50"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 {busyAction === 'reverse' ? 'Reversing...' : 'Reverse Action'}
@@ -334,7 +334,7 @@ export function ApprovalCard({
       )}
 
       {record.status === 'proposed' && isApproverRole && isSelfActor && (
-        <p className="mt-2.5 border-t border-slate-800 pt-2 text-[11px] text-amber-300">
+        <p className="mt-2.5 border-t border-border-subtle pt-2 text-[11px] text-ochre-text">
           Dual-control separation: switch to a different entitled demo principal to sign off or approve this step.
         </p>
       )}

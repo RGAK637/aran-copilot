@@ -3,9 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AranPay — Fraud & Dispute Operations Copilot</title>
+    <title>Aran Copilot — Fraud &amp; Dispute Operations</title>
+    <script>
+      try {
+        if (localStorage.getItem('aran_copilot.ui_theme.v1') === 'dusk') {
+          document.documentElement.setAttribute('data-theme', 'dusk');
+        }
+      } catch (e) {}
+    </script>
   </head>
-  <body class="bg-slate-950 text-slate-100 antialiased">
+  <body class="bg-canvas text-ink antialiased transition-colors duration-200">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Bot, X } from 'lucide-react'
 import type { RoleCapabilities } from '../../hooks/useAuthSession'
+import type { UiTheme } from '../../hooks/useTheme'
 import type { HealthResponse, PrincipalView } from '../../types/api'
 import { DemoIdentityBar } from './DemoIdentityBar'
 import { getVisibleNavItems, type NavTabId } from './nav'
@@ -18,6 +19,8 @@ interface AppShellProps {
   onSwitchPrincipal: (principalId: string) => void
   onRefreshMe: () => void
   onRefreshHealth: () => void
+  theme: UiTheme
+  onToggleTheme: () => void
   showCopilotRail: boolean
   mobileCopilotOpen: boolean
   onToggleMobileCopilot: () => void
@@ -38,6 +41,8 @@ export function AppShell({
   onSwitchPrincipal,
   onRefreshMe,
   onRefreshHealth,
+  theme,
+  onToggleTheme,
   showCopilotRail,
   mobileCopilotOpen,
   onToggleMobileCopilot,
@@ -47,7 +52,7 @@ export function AppShell({
   const navItems = getVisibleNavItems(capabilities)
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-950 text-slate-100">
+    <div className="flex min-h-screen flex-col bg-canvas text-ink transition-colors duration-200">
       <DemoIdentityBar
         principals={principals}
         principal={principal}
@@ -58,10 +63,12 @@ export function AppShell({
         onSwitchPrincipal={onSwitchPrincipal}
         onRefreshMe={onRefreshMe}
         onRefreshHealth={onRefreshHealth}
+        theme={theme}
+        onToggleTheme={onToggleTheme}
       />
 
       <div className="mx-auto flex w-full max-w-[1680px] flex-1 flex-col lg:flex-row">
-        <aside className="border-b border-slate-800 bg-slate-900/50 px-3 py-3 lg:w-60 lg:shrink-0 lg:border-b-0 lg:border-r lg:py-4">
+        <aside className="border-b border-border-subtle bg-surface/75 px-3 py-3 lg:w-60 lg:shrink-0 lg:border-b-0 lg:border-r lg:py-4">
           <nav aria-label="Operations console navigation" className="flex gap-1.5 overflow-x-auto lg:flex-col">
             {navItems.map((item) => {
               const Icon = item.icon
@@ -71,16 +78,16 @@ export function AppShell({
                   key={item.id}
                   type="button"
                   onClick={() => onSelectTab(item.id)}
-                  className={`flex shrink-0 items-center gap-2.5 rounded-lg border px-3 py-2 text-left transition ${
+                  className={`flex shrink-0 items-center gap-2.5 rounded-xl border px-3 py-2 text-left transition ${
                     isActive
-                      ? 'border-sky-500/40 bg-sky-500/10 text-sky-200'
-                      : 'border-transparent text-slate-300 hover:border-slate-800 hover:bg-slate-800/60 hover:text-slate-100'
+                      ? 'border-accent-border bg-accent-soft text-accent-text shadow-xs'
+                      : 'border-transparent text-ink-secondary hover:border-border-subtle hover:bg-surface-subtle hover:text-ink'
                   }`}
                 >
-                  <Icon className={`h-4 w-4 shrink-0 ${isActive ? 'text-sky-400' : 'text-slate-400'}`} />
+                  <Icon className={`h-4 w-4 shrink-0 ${isActive ? 'text-accent' : 'text-ink-muted'}`} />
                   <div className="min-w-0">
                     <div className="text-xs font-medium">{item.label}</div>
-                    <div className="hidden truncate text-[10px] text-slate-400 lg:block">
+                    <div className="hidden truncate text-[10px] text-ink-muted lg:block">
                       {item.description}
                     </div>
                   </div>
@@ -94,7 +101,7 @@ export function AppShell({
               <button
                 type="button"
                 onClick={onToggleMobileCopilot}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-sky-500/40 bg-sky-500/10 px-3 py-2 text-xs font-medium text-sky-200 hover:bg-sky-500/20"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-accent-border bg-accent-soft px-3 py-2 text-xs font-medium text-accent-text transition hover:bg-surface-hover"
               >
                 <Bot className="h-4 w-4" />
                 {mobileCopilotOpen ? 'Hide Case Copilot' : 'Open Case Copilot'}
@@ -108,7 +115,7 @@ export function AppShell({
         {showCopilotRail && copilotPanel && (
           <aside
             aria-label="Case-scoped AI Copilot"
-            className="hidden lg:block lg:w-[400px] lg:shrink-0 lg:border-l lg:border-slate-800 lg:bg-slate-900/40 xl:w-[430px]"
+            className="hidden lg:block lg:w-[400px] lg:shrink-0 lg:border-l lg:border-border-subtle lg:bg-surface/75 xl:w-[430px]"
           >
             <div className="sticky top-[57px] h-[calc(100vh-57px)]">{copilotPanel}</div>
           </aside>
@@ -116,18 +123,18 @@ export function AppShell({
       </div>
 
       {showCopilotRail && copilotPanel && mobileCopilotOpen && (
-        <div className="fixed inset-0 z-40 flex justify-end bg-slate-950/75 backdrop-blur-sm lg:hidden">
-          <div className="flex h-full w-full max-w-md flex-col border-l border-slate-800 bg-slate-900 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-slate-800 px-4 py-2.5">
-              <span className="inline-flex items-center gap-2 text-xs font-semibold text-slate-200">
-                <Bot className="h-4 w-4 text-sky-400" />
+        <div className="fixed inset-0 z-40 flex justify-end bg-overlay backdrop-blur-[2px] lg:hidden">
+          <div className="flex h-full w-full max-w-md flex-col border-l border-border-subtle bg-surface shadow-xl">
+            <div className="flex items-center justify-between border-b border-border-subtle px-4 py-2.5">
+              <span className="inline-flex items-center gap-2 text-xs font-semibold text-ink">
+                <Bot className="h-4 w-4 text-accent" />
                 Case Copilot Drawer
               </span>
               <button
                 type="button"
                 onClick={onToggleMobileCopilot}
                 aria-label="Close Copilot Drawer"
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-slate-100"
+                className="rounded-lg p-1 text-ink-muted hover:bg-surface-subtle hover:text-ink"
               >
                 <X className="h-4 w-4" />
               </button>

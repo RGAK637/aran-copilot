@@ -1,4 +1,4 @@
-# How to Run AranPay
+# How to Run Aran Copilot
 
 ## Prerequisites
 
@@ -6,11 +6,11 @@
 - Python 3.12 or newer
 - Node.js 20 or newer
 - Tesseract OCR available on `PATH`
-- An OpenAI API key in `AranPay/.env`
+- An OpenAI API key in `aran-copilot/.env`
 
 ## Initial Setup
 
-Run these commands from `C:\Users\rgak2\Desktop\poc\AranPay`.
+Run these commands from `C:\Users\rgak2\Desktop\poc\aran-copilot`.
 
 ### 1. Configure environment variables
 
@@ -44,7 +44,7 @@ pip install -r requirements.txt
 ### 3. Set up the frontend
 
 ```powershell
-cd C:\Users\rgak2\Desktop\poc\AranPay\frontend
+cd C:\Users\rgak2\Desktop\poc\aran-copilot\frontend
 npm install
 ```
 
@@ -55,7 +55,7 @@ Start the backend and frontend in separate PowerShell terminals.
 ### Terminal 1: Backend
 
 ```powershell
-cd C:\Users\rgak2\Desktop\poc\AranPay\backend
+cd C:\Users\rgak2\Desktop\poc\aran-copilot\backend
 .\.venv\Scripts\uvicorn.exe app.main:app --reload --port 8000
 ```
 
@@ -68,7 +68,7 @@ http://127.0.0.1:8000/api/health
 ### Terminal 2: Frontend
 
 ```powershell
-cd C:\Users\rgak2\Desktop\poc\AranPay\frontend
+cd C:\Users\rgak2\Desktop\poc\aran-copilot\frontend
 npm run dev
 ```
 
@@ -82,7 +82,7 @@ The Vite frontend proxies `/api/*` requests to the backend at `http://127.0.0.1:
 
 ## Test Commands
 
-Run backend tests from `C:\Users\rgak2\Desktop\poc\AranPay\backend`:
+Run backend tests from `C:\Users\rgak2\Desktop\poc\aran-copilot\backend`:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -v
@@ -97,7 +97,7 @@ Run the backend linter:
 Run frontend linting:
 
 ```powershell
-cd C:\Users\rgak2\Desktop\poc\AranPay\frontend
+cd C:\Users\rgak2\Desktop\poc\aran-copilot\frontend
 npm run lint
 ```
 
@@ -109,7 +109,7 @@ npm run build
 
 ## Try this complete workflow
 
-AranPay is a synthetic fraud and chargeback operations prototype. It does not process real payments or call a live card network.
+Aran Copilot is a synthetic fraud and chargeback operations prototype. It does not process real payments or call a live card network.
 
 ### 1. Choose a demo identity
 
@@ -201,7 +201,7 @@ Degraded fallback is a safe backup mode for the Copilot. It activates when the n
 - The AI Gateway budget is exceeded.
 - A provider or network error occurs.
 
-When fallback runs, AranPay sets `degraded_mode: true` and:
+When fallback runs, Aran Copilot sets `degraded_mode: true` and:
 
 - Uses local data and deterministic rules instead of an LLM narrative.
 - Returns available fraud, ring, dispute, merchant, and document information.
@@ -214,7 +214,7 @@ Fallback does **not** mean that OpenAI succeeded or that the Copilot is fabricat
 
 To return to normal Copilot processing:
 
-1. Verify `OPENAI_API_KEY` in `AranPay/.env`.
+1. Verify `OPENAI_API_KEY` in `aran-copilot/.env`.
 2. Verify the configured model and embedding model are valid.
 3. Restart the backend.
 4. Check that the AI daily/session budget has not been exceeded.

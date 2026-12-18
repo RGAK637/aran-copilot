@@ -7,6 +7,7 @@ import { getVisibleNavItems, type NavTabId } from './components/layout/nav'
 import { useAsyncResource } from './hooks/useAsyncResource'
 import { useAuthSession } from './hooks/useAuthSession'
 import { useCopilotSession } from './hooks/useCopilotSession'
+import { useTheme } from './hooks/useTheme'
 import { ApprovalsPage } from './pages/ApprovalsPage'
 import { CasesPage } from './pages/CasesPage'
 import { DisputesPage } from './pages/DisputesPage'
@@ -16,6 +17,7 @@ import type { DisputeQueueItem, HybridSearchHit } from './types/api'
 
 export function App() {
   const auth = useAuthSession()
+  const { theme, toggleTheme } = useTheme()
   const healthFetcher = useCallback((signal: AbortSignal) => apiClient.getHealth(signal), [])
   const healthState = useAsyncResource(healthFetcher, [])
 
@@ -99,6 +101,8 @@ export function App() {
       onSwitchPrincipal={(id) => void auth.switchPrincipal(id)}
       onRefreshMe={() => void auth.refreshMe()}
       onRefreshHealth={healthState.reload}
+      theme={theme}
+      onToggleTheme={toggleTheme}
       showCopilotRail={showCopilotRail}
       mobileCopilotOpen={mobileCopilotOpen}
       onToggleMobileCopilot={() => setMobileCopilotOpen((v) => !v)}

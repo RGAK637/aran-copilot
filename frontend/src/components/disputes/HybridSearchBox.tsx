@@ -66,13 +66,13 @@ export function HybridSearchBox({
   }
 
   return (
-    <section className="rounded-xl border border-slate-800 bg-slate-900/50 p-4">
+    <section className="rounded-xl border border-border-subtle bg-surface p-4 shadow-xs">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 className="text-sm font-semibold text-slate-100">
+          <h3 className="text-sm font-semibold text-ink">
             Hybrid Evidence &amp; Policy Search (`POST /api/search`)
           </h3>
-          <p className="text-[11px] text-slate-400">
+          <p className="text-[11px] text-ink-muted">
             SQLite FTS5 BM25 + sqlite-vec Reciprocal Rank Fusion with RBAC filtering
           </p>
         </div>
@@ -93,20 +93,20 @@ export function HybridSearchBox({
       >
         <div className="flex gap-2">
           <div className="relative flex-1">
-            <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-500" />
+            <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-ink-muted" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search delivery proof, POL-07, reason code 10.4, merchant notes..."
               aria-label="Hybrid search query"
-              className="w-full rounded-lg border border-slate-700 bg-slate-950 py-2 pl-8 pr-3 text-xs text-slate-100 placeholder:text-slate-500 focus:border-sky-500 focus:outline-none"
+              className="w-full rounded-lg border border-border-strong bg-canvas py-2 pl-8 pr-3 text-xs text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none"
             />
           </div>
           <button
             type="submit"
             disabled={loading || !query.trim()}
-            className="rounded-lg bg-sky-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-sky-500 disabled:opacity-50"
+            className="rounded-lg bg-accent px-3.5 py-2 text-xs font-semibold text-ink-inverse transition hover:bg-accent-hover disabled:opacity-50"
           >
             {loading ? 'Searching...' : 'Search'}
           </button>
@@ -117,7 +117,7 @@ export function HybridSearchBox({
             value={docType}
             onChange={(e) => setDocType(e.target.value)}
             aria-label="Filter by doc_type"
-            className="rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5 text-[11px] text-slate-200 focus:border-sky-500 focus:outline-none"
+            className="rounded-lg border border-border-strong bg-canvas px-2 py-1.5 text-[11px] text-ink focus:border-accent focus:outline-none"
           >
             <option value="">All doc_type</option>
             <option value="evidence">evidence</option>
@@ -133,7 +133,7 @@ export function HybridSearchBox({
             onChange={(e) => setMerchantId(e.target.value)}
             placeholder="merchant_id"
             aria-label="Filter by merchant_id"
-            className="rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5 font-mono text-[11px] text-slate-200 placeholder:text-slate-500 focus:border-sky-500 focus:outline-none"
+            className="rounded-lg border border-border-strong bg-canvas px-2 py-1.5 font-mono text-[11px] text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none"
           />
 
           <input
@@ -142,14 +142,14 @@ export function HybridSearchBox({
             onChange={(e) => setReasonCode(e.target.value)}
             placeholder="reason_code"
             aria-label="Filter by reason_code"
-            className="rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5 font-mono text-[11px] text-slate-200 placeholder:text-slate-500 focus:border-sky-500 focus:outline-none"
+            className="rounded-lg border border-border-strong bg-canvas px-2 py-1.5 font-mono text-[11px] text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none"
           />
 
           <select
             value={paymentMethod}
             onChange={(e) => setPaymentMethod(e.target.value)}
             aria-label="Filter by payment_method"
-            className="rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5 text-[11px] text-slate-200 focus:border-sky-500 focus:outline-none"
+            className="rounded-lg border border-border-strong bg-canvas px-2 py-1.5 text-[11px] text-ink focus:border-accent focus:outline-none"
           >
             <option value="">All methods</option>
             <option value="card">card</option>
@@ -164,7 +164,7 @@ export function HybridSearchBox({
             onChange={(e) => setCaseId(e.target.value)}
             placeholder="case_id"
             aria-label="Filter by case_id"
-            className="rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5 font-mono text-[11px] text-slate-200 placeholder:text-slate-500 focus:border-sky-500 focus:outline-none"
+            className="rounded-lg border border-border-strong bg-canvas px-2 py-1.5 font-mono text-[11px] text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none"
           />
         </div>
       </form>
@@ -188,13 +188,13 @@ export function HybridSearchBox({
         ) : (
           <>
             {response.warning && (
-              <div className="flex items-start gap-2 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
-                <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" />
+              <div className="flex items-start gap-2 rounded-lg border border-ochre-border bg-ochre-soft px-3 py-2 text-xs text-ochre-text">
+                <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ochre" />
                 <span>{response.warning}</span>
               </div>
             )}
 
-            <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-400">
+            <div className="flex flex-wrap items-center gap-3 text-[11px] text-ink-muted">
               <span>Hits: {response.hits.length}</span>
               <span>BM25 candidates: {response.bm25_candidates}</span>
               <span>Vector candidates: {response.vec_candidates}</span>
@@ -214,21 +214,21 @@ export function HybridSearchBox({
                   return (
                     <div
                       key={hit.doc_id}
-                      className="rounded-lg border border-slate-800 bg-slate-950/60 p-3 text-xs"
+                      className="rounded-lg border border-border-subtle bg-surface-subtle/50 p-3 text-xs"
                     >
                       <div className="flex flex-wrap items-start justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="font-mono font-semibold text-sky-300">
+                          <span className="font-mono font-semibold text-accent-text">
                             {hit.doc_id}
                           </span>
-                          <span className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-slate-300">
+                          <span className="rounded bg-surface px-1.5 py-0.5 font-mono text-[10px] text-ink-secondary">
                             {hit.doc_type}
                           </span>
                           {hit.untrusted_data && <UntrustedDataBadge />}
                           {hit.restricted && <RestrictedBadge />}
                         </div>
 
-                        <div className="flex items-center gap-2 font-mono text-[10px] text-slate-400">
+                        <div className="flex items-center gap-2 font-mono text-[10px] text-ink-muted">
                           <span>RRF:{hit.rrf_score.toFixed(4)}</span>
                           {hit.bm25_rank !== null && <span>BM25:#{hit.bm25_rank}</span>}
                           {hit.vec_rank !== null && <span>Vec:#{hit.vec_rank}</span>}
@@ -240,7 +240,7 @@ export function HybridSearchBox({
                                 [hit.doc_id]: !prev[hit.doc_id],
                               }))
                             }
-                            className="inline-flex items-center gap-0.5 rounded border border-slate-700 bg-slate-800 px-1.5 py-0.5 text-slate-200 hover:bg-slate-700"
+                            className="inline-flex items-center gap-0.5 rounded border border-border-strong bg-surface px-1.5 py-0.5 text-ink-secondary hover:bg-surface-hover hover:text-ink"
                           >
                             {expanded ? (
                               <>
@@ -255,8 +255,8 @@ export function HybridSearchBox({
                         </div>
                       </div>
 
-                      <p className="mt-1 font-medium text-slate-200">{hit.title}</p>
-                      <p className="mt-1 whitespace-pre-wrap text-[11px] text-slate-300">
+                      <p className="mt-1 font-medium text-ink">{hit.title}</p>
+                      <p className="mt-1 whitespace-pre-wrap text-[11px] text-ink-secondary">
                         {expanded ? hit.text : hit.snippet || hit.text}
                       </p>
                     </div>

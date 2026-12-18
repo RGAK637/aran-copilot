@@ -112,15 +112,15 @@ export function CopilotDrawer({
   return (
     <div className="flex h-full flex-col">
       {/* Header */}
-      <div className="border-b border-slate-800 px-4 py-3">
+      <div className="border-b border-border-subtle px-4 py-3">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Bot className="h-4 w-4 text-sky-400" />
+            <Bot className="h-4 w-4 text-accent" />
             <div>
-              <h2 className="text-xs font-semibold text-slate-100">
+              <h2 className="text-xs font-semibold text-ink">
                 Case-Scoped Copilot
               </h2>
-              <p className="font-mono text-[10px] text-slate-400">
+              <p className="font-mono text-[10px] text-ink-muted">
                 {activeCaseId ? `Case: ${activeCaseId}` : 'Select a case'}
                 {copilot.sessionId ? ` • ${copilot.sessionId}` : ''}
               </p>
@@ -133,7 +133,7 @@ export function CopilotDrawer({
               onClick={copilot.resetSession}
               disabled={copilot.sending}
               title="Start a fresh case-scoped session"
-              className="inline-flex items-center gap-1 rounded-md border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] text-slate-200 hover:bg-slate-700 disabled:opacity-50"
+              className="inline-flex items-center gap-1 rounded-lg border border-border-strong bg-surface-subtle px-2 py-1 text-[11px] text-ink-secondary hover:bg-surface-hover hover:text-ink disabled:opacity-50"
             >
               <RotateCcw className="h-3 w-3" />
               New
@@ -149,9 +149,9 @@ export function CopilotDrawer({
                 type="button"
                 disabled={copilot.sending}
                 onClick={() => void handleSend(qp.prompt)}
-                className="inline-flex items-center gap-1 rounded-full border border-slate-700 bg-slate-950 px-2.5 py-1 text-[10px] font-medium text-slate-300 transition hover:border-sky-500/50 hover:text-sky-200 disabled:opacity-50"
+                className="inline-flex items-center gap-1 rounded-full border border-border-subtle bg-surface-subtle/70 px-2.5 py-1 text-[10px] font-medium text-ink-secondary transition hover:border-accent-border hover:bg-accent-soft hover:text-accent-text disabled:opacity-50"
               >
-                <Sparkles className="h-2.5 w-2.5 text-sky-400" />
+                <Sparkles className="h-2.5 w-2.5 text-accent" />
                 {qp.label}
               </button>
             ))}
@@ -215,7 +215,7 @@ export function CopilotDrawer({
           e.preventDefault()
           void handleSend(input)
         }}
-        className="border-t border-slate-800 bg-slate-900/70 p-3"
+        className="border-t border-border-subtle bg-surface-subtle/60 p-3"
       >
         <div className="flex gap-2">
           <label htmlFor="copilot-query-input" className="sr-only">
@@ -232,18 +232,18 @@ export function CopilotDrawer({
                 ? `Ask Copilot about ${activeCaseId}...`
                 : 'Select a case first...'
             }
-            className="min-w-0 flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-100 placeholder:text-slate-500 focus:border-sky-500 focus:outline-none disabled:opacity-50"
+            className="min-w-0 flex-1 rounded-lg border border-border-strong bg-surface px-3 py-2 text-xs text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none disabled:opacity-50"
           />
           <button
             type="submit"
             disabled={!activeCaseId || copilot.sending || !input.trim()}
             aria-label="Send message to Copilot"
-            className="inline-flex items-center gap-1 rounded-lg bg-sky-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-sky-500 disabled:opacity-50"
+            className="inline-flex items-center gap-1 rounded-lg bg-accent px-3 py-2 text-xs font-semibold text-ink-inverse transition hover:bg-accent-hover disabled:opacity-50"
           >
             <Send className="h-3.5 w-3.5" />
           </button>
         </div>
-        <p className="mt-1.5 text-[10px] text-slate-500">
+        <p className="mt-1.5 text-[10px] text-ink-muted">
           Masked data only. Sensitive credentials / raw PANs are rejected by the backend trust boundary.
         </p>
       </form>

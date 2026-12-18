@@ -40,15 +40,15 @@ export function MerchantPortalPage({ token, principal }: MerchantPortalPageProps
   return (
     <div className="space-y-5">
       {/* Scoped Merchant Profile */}
-      <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
+      <section className="rounded-xl border border-border-subtle bg-surface p-4 shadow-xs">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Store className="h-4 w-4 text-teal-400" />
+            <Store className="h-4 w-4 text-teal" />
             <div>
-              <h2 className="text-sm font-semibold text-slate-100">
+              <h2 className="text-sm font-semibold text-ink">
                 Merchant Portal — Scoped Profile ({merchantScope || 'Unscoped'})
               </h2>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[11px] text-ink-muted">
                 Restricted strictly to your merchant account; internal fraud rings, cases, and other merchants are inaccessible.
               </p>
             </div>
@@ -60,7 +60,7 @@ export function MerchantPortalPage({ token, principal }: MerchantPortalPageProps
               merchantState.reload()
               disputesState.reload()
             }}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs text-slate-200 hover:bg-slate-700"
+            className="inline-flex items-center gap-1 rounded-lg border border-border-strong bg-surface-subtle px-2.5 py-1.5 text-xs text-ink-secondary hover:bg-surface-hover hover:text-ink"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             Refresh
@@ -82,10 +82,10 @@ export function MerchantPortalPage({ token, principal }: MerchantPortalPageProps
           <div className="space-y-3 text-xs">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <div className="text-base font-semibold text-slate-100">
+                <div className="text-base font-semibold text-ink">
                   {merchantState.data.display_name}
                 </div>
-                <div className="text-slate-400">
+                <div className="text-ink-muted">
                   {merchantState.data.merchant_id} &bull; {merchantState.data.category}
                 </div>
               </div>
@@ -93,27 +93,27 @@ export function MerchantPortalPage({ token, principal }: MerchantPortalPageProps
             </div>
 
             <dl className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <div className="rounded-lg border border-slate-800 bg-slate-950/60 p-3">
-                <dt className="text-slate-400">Chargeback Rate</dt>
-                <dd className="mt-1 font-mono text-sm font-semibold text-slate-100">
+              <div className="rounded-lg border border-border-subtle bg-surface-subtle/55 p-3">
+                <dt className="text-ink-muted">Chargeback Rate</dt>
+                <dd className="mt-1 font-mono text-sm font-semibold text-ink">
                   {merchantState.data.chargeback_rate_pct.toFixed(2)}%
                 </dd>
               </div>
-              <div className="rounded-lg border border-slate-800 bg-slate-950/60 p-3">
-                <dt className="text-slate-400">Settlement Payout Hold</dt>
+              <div className="rounded-lg border border-border-subtle bg-surface-subtle/55 p-3">
+                <dt className="text-ink-muted">Settlement Payout Hold</dt>
                 <dd
                   className={`mt-1 font-mono text-sm font-semibold ${
                     merchantState.data.payout_hold_active
-                      ? 'text-amber-300'
-                      : 'text-emerald-300'
+                      ? 'text-ochre-text'
+                      : 'text-sage-text'
                   }`}
                 >
                   {merchantState.data.payout_hold_active ? 'HOLD ACTIVE' : 'ACTIVE / CLEAR'}
                 </dd>
               </div>
-              <div className="rounded-lg border border-slate-800 bg-slate-950/60 p-3">
-                <dt className="text-slate-400">Profile Updated</dt>
-                <dd className="mt-1 font-mono text-[11px] text-slate-200">
+              <div className="rounded-lg border border-border-subtle bg-surface-subtle/55 p-3">
+                <dt className="text-ink-muted">Profile Updated</dt>
+                <dd className="mt-1 font-mono text-[11px] text-ink">
                   {merchantState.data.updated_at}
                 </dd>
               </div>
@@ -123,10 +123,10 @@ export function MerchantPortalPage({ token, principal }: MerchantPortalPageProps
       </section>
 
       {/* Scoped Disputes */}
-      <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
+      <section className="rounded-xl border border-border-subtle bg-surface p-4 shadow-xs">
         <div className="mb-3 flex items-center gap-2">
-          <FileWarning className="h-4 w-4 text-rose-400" />
-          <h3 className="text-sm font-semibold text-slate-100">
+          <FileWarning className="h-4 w-4 text-clay" />
+          <h3 className="text-sm font-semibold text-ink">
             Your Scoped Chargeback Disputes ({(disputesState.data ?? []).length})
           </h3>
         </div>
@@ -151,17 +151,17 @@ export function MerchantPortalPage({ token, principal }: MerchantPortalPageProps
             {(disputesState.data ?? []).map((d) => (
               <div
                 key={d.dispute_id}
-                className="rounded-lg border border-slate-800 bg-slate-950/60 p-3 text-xs"
+                className="rounded-lg border border-border-subtle bg-surface-subtle/50 p-3 text-xs"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono font-semibold text-rose-300">
+                    <span className="font-mono font-semibold text-clay-text">
                       {d.dispute_id}
                     </span>
-                    <span className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-slate-200">
+                    <span className="rounded bg-surface px-1.5 py-0.5 font-mono text-[10px] text-ink-secondary">
                       {d.network} &bull; {d.reason_code}
                     </span>
-                    <span className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-slate-300">
+                    <span className="rounded bg-surface px-1.5 py-0.5 font-mono text-[10px] text-ink-secondary">
                       {d.status}
                     </span>
                   </div>
@@ -170,8 +170,8 @@ export function MerchantPortalPage({ token, principal }: MerchantPortalPageProps
                     within48h={d.within_48h}
                   />
                 </div>
-                <p className="mt-1.5 text-slate-300">{d.reason_desc}</p>
-                <div className="mt-1.5 flex flex-wrap gap-4 font-mono text-[11px] text-slate-400">
+                <p className="mt-1.5 text-ink-secondary">{d.reason_desc}</p>
+                <div className="mt-1.5 flex flex-wrap gap-4 font-mono text-[11px] text-ink-muted">
                   <span>
                     {d.currency} {d.amount_inr.toLocaleString('en-IN')}
                   </span>

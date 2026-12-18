@@ -1,4 +1,4 @@
-# AranPay Copilot — Implementation Progress Log
+# Aran Copilot — Implementation Progress Log
 
 **Last Updated:** 2026-12-18  
 **Scope Strategy:** Build a small, verified end-to-end AI Copilot first on a connected synthetic scenario (`T1`–`T5`, `CB-77812`, `R-03`, `POL-07`), then expand to full security negative testing, resilience drills, CI/CD gates, and load testing.
