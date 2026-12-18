@@ -1,0 +1,6 @@
+Merchant Order Record - EV-0501
+Order: ORD-9102   Txn: T6   Item: Wireless Headphones Pro   Price: 15500 INR
+Placed: 2026-11-15 14:10   Ship-to: PS-3CF7, ADDR-4A28 (Bengaluru 560xxx)
+Customer: PS-3CF7, ps-3cf7@pseudonym.invalid, PH-891D
+Card: TKN-9655 (BIN 411198, last4 7810)
+Fulfillment Note: Dispatch pending warehouse verification; no signed delivery proof on file.

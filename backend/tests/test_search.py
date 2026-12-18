@@ -147,17 +147,17 @@ def test_sync_vector_index_is_idempotent_and_tracks_changes(tmp_path: Path) -> N
         repo = OperationalRepository(conn, vector_enabled=True)
 
         first = sync_vector_index(repo, provider)
-        assert first.indexed == 7
+        assert first.indexed == 19
         assert first.skipped == 0
         assert first.deleted == 0
-        assert first.total_indexed == 7
+        assert first.total_indexed == 19
         assert len(provider.embed_calls) == 1
 
         second = sync_vector_index(repo, provider)
         assert second.indexed == 0
-        assert second.skipped == 7
+        assert second.skipped == 19
         assert second.deleted == 0
-        assert second.total_indexed == 7
+        assert second.total_indexed == 19
         assert len(provider.embed_calls) == 1
 
         # Update one document and delete another (non-referenced) document to test delta sync.
@@ -179,16 +179,16 @@ def test_sync_vector_index_is_idempotent_and_tracks_changes(tmp_path: Path) -> N
 
         third = sync_vector_index(repo, provider)
         assert third.indexed == 2
-        assert third.skipped == 6
-        assert third.total_indexed == 8
+        assert third.skipped == 18
+        assert third.total_indexed == 20
 
         conn.execute("DELETE FROM documents WHERE doc_id = 'DOC-TEMP'")
         conn.commit()
         fourth = sync_vector_index(repo, provider)
         assert fourth.indexed == 0
-        assert fourth.skipped == 7
+        assert fourth.skipped == 19
         assert fourth.deleted == 1
-        assert fourth.total_indexed == 7
+        assert fourth.total_indexed == 19
     finally:
         conn.close()
 
@@ -204,11 +204,11 @@ def test_hybrid_search_combines_bm25_and_sqlite_vec_with_filters(tmp_path: Path)
 
         status = service.status()
         assert status.sqlite_vec_available is True
-        assert status.indexed_documents == 7
-        assert status.total_documents == 7
+        assert status.indexed_documents == 19
+        assert status.total_documents == 19
         assert status.stale_documents == 0
 
-        # Query uses synonyms ("handover", "package") absent from EV-0412 text; vec KNN finds it.
+        # Query uses synonyms ("handover", "package") absent from delivery-proof text; vec KNN finds them.
         semantic_only = service.search(
             "package handover",
             actor_role="dispute_analyst",
@@ -219,15 +219,17 @@ def test_hybrid_search_combines_bm25_and_sqlite_vec_with_filters(tmp_path: Path)
         assert semantic_only.warning is None
         assert semantic_only.bm25_candidates == 0
         assert semantic_only.vec_candidates > 0
-        assert semantic_only.hits[0].doc_id == "EV-0412"
+        assert semantic_only.hits[0].doc_id in {"EV-0412", "EV-0502", "EV-0504"}
+        assert any(h.doc_id == "EV-0412" for h in semantic_only.hits)
         assert semantic_only.hits[0].vec_rank == 1
         assert semantic_only.hits[0].vec_similarity is not None
         assert semantic_only.hits[0].vec_similarity > 0.5
 
-        # Combined BM25 + vector hit accumulates both RRF terms.
+        # Combined BM25 + vector hit accumulates both RRF terms (scoped to M-20431 -> EV-0412).
         combined = service.search(
             "delivery proof",
             actor_role="dispute_analyst",
+            filters=SearchFilters(merchant_id="M-20431"),
             limit=5,
         )
         assert combined.mode == "hybrid"
@@ -244,7 +246,8 @@ def test_hybrid_search_combines_bm25_and_sqlite_vec_with_filters(tmp_path: Path)
             filters=SearchFilters(doc_type="policy"),
             limit=5,
         )
-        assert [h.doc_id for h in policy_only.hits] == ["POL-07"]
+        assert policy_only.hits
+        assert policy_only.hits[0].doc_id == "POL-07"
         assert policy_only.hits[0].untrusted_data is False
 
         dated_out = service.search(
@@ -381,7 +384,7 @@ def test_sync_vector_index_tracks_restricted_flag_changes_without_reembedding(
         repo = OperationalRepository(conn, vector_enabled=True)
         service = HybridSearchService(repo, embedding_provider=provider)
         first = service.sync_index()
-        assert first.indexed == 7
+        assert first.indexed == 19
         assert len(provider.embed_calls) == 1
 
         query = "internal escalation velocity payout-hold D-7F3A91 SN-B44F"
@@ -397,7 +400,7 @@ def test_sync_vector_index_tracks_restricted_flag_changes_without_reembedding(
         second = service.sync_index()
         assert second.indexed == 0
         assert second.metadata_updated == 1
-        assert second.skipped == 6
+        assert second.skipped == 18
         assert len(provider.embed_calls) == calls_before_resync
         assert service.status().stale_documents == 0
 

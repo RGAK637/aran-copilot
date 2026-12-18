@@ -1,0 +1,5 @@
+Merchant Order Record - EV-0503
+Order: ORD-9245   Txn: T13   Item: Business Ultrabook 14   Price: 32000 INR
+Placed: 2026-11-22 11:28   Ship-to: PS-7437, ADDR-36DC (Kolkata 700xxx)
+Customer: PS-9A74, ps-9a74@pseudonym.invalid, PH-798D
+Card: TKN-FE5D (BIN 524471, last4 3340)

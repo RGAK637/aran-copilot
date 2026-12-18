@@ -1,0 +1,4 @@
+Merchant Support Note - EV-0506
+2026-11-15 order ORD-9119 (Txn T9, M-20431) flagged for rapid UPI payee addition.
+2026-11-16 merchant ops reviewed wallet payout batch and noted velocity spike.
+Agent note: sandbox token [REDACTED_SECRET]

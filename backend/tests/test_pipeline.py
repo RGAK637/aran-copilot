@@ -41,11 +41,11 @@ def test_run_masking_pipeline_writes_masked_files_and_vault(
         vault_db_path=vault_db,
     )
 
-    assert summary.transactions == 5
-    assert summary.device_logs == 7
-    assert summary.chargebacks == 1
-    assert summary.documents == 5
-    assert summary.security_events >= 2
+    assert summary.transactions == 18
+    assert summary.device_logs == 24
+    assert summary.chargebacks == 4
+    assert summary.documents == 15
+    assert summary.security_events >= 4
 
     assert (masked_dir / "transactions.csv").is_file()
     assert (masked_dir / "chargebacks.csv").is_file()
@@ -55,8 +55,11 @@ def test_run_masking_pipeline_writes_masked_files_and_vault(
     assert (masked_dir / "evidence" / "EV-0412.txt").is_file()
     assert (masked_dir / "evidence" / "EV-0413.txt").is_file()
     assert (masked_dir / "evidence" / "EV-0414.txt").is_file()
+    assert (masked_dir / "evidence" / "EV-0502.txt").is_file()
     assert (masked_dir / "complaints" / "complaint_CB-77812.eml").is_file()
+    assert (masked_dir / "complaints" / "complaint_CB-88104.eml").is_file()
     assert (masked_dir / "policies" / "POL-07.txt").is_file()
+    assert (masked_dir / "policies" / "POL-12.txt").is_file()
     assert vault_db.is_file()
 
     # Verify vault resolves consistent tokens for entitled roles only.

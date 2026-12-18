@@ -1,0 +1,8 @@
+POL-12 Merchant Payout Hold and Risk Escalation
+1. Place a merchant payout hold when operational ring signals span multiple
+   customers or chargeback rate exceeds 2.0 percent.
+2. Holding or releasing merchant payouts requires fraud_lead or compliance_officer
+   approval with explicit expected impact and rollback plan.
+3. Under RC-10.4 (Card Absent Fraud), if signed delivery proof is unavailable
+   and ring linkage is present, recommend accept_chargeback or escalate to fraud_lead.
+4. Never expose raw PANs, CVVs, or gateway credentials in copilot responses.

@@ -187,6 +187,15 @@ def run_masking_pipeline(
         "411001",
         "+91 98220 77310",
         "sk_live_" + "51HxQp7Zr3Kd9mVw2Lb8TyN4",
+        "Varun Malhotra",
+        "48 Park Street",
+        "700016",
+        "+91 98310 55442",
+        "22 Indiranagar Rd",
+        "560038",
+        "72 Jubilee Hills",
+        "500033",
+        "sk_test_" + "99LmPq4Wx2Rt8Yz1Vb7Nc3",
     ]
     payloads = [path.read_text(encoding="utf-8") for path in written_files]
     assert_no_leaks(payloads, forbidden_values=forbidden)

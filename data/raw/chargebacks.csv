@@ -1,2 +1,5 @@
 dispute_id,txn_id,network,pan,cardholder_name,reason_code,reason_desc,amount_inr,received_at,due_at,status,evidence_refs
 CB-77812,T1,CARDNET-X,4532 0134 2287 4417,Rahul Kumar,RC-13.1,Goods not received,24000,2026-11-19T10:00:00Z,2026-11-29T23:59:00Z,open,EV-0412|EV-0413|EV-0414
+CB-88104,T6,CARDNET-X,4111 9801 2245 7810,Meera Nair,RC-10.4,Other Fraud - Card Absent,15500,2026-12-10T09:00:00Z,2026-12-19T23:59:00Z,open,EV-0501
+CB-88219,T13,MASTERCARD-SIM,5244 7100 8821 3340,Suresh Gupta,RC-13.1,Goods not received,32000,2026-12-12T11:30:00Z,2026-12-23T23:59:00Z,open,EV-0502|EV-0503
+CB-88305,T15,CARDNET-X,4532 8890 1123 5504,Deepak Joshi,RC-13.1,Goods not received,12500,2026-12-14T14:00:00Z,2026-12-27T23:59:00Z,open,EV-0504|EV-0505

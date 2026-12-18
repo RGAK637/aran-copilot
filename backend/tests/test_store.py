@@ -96,13 +96,13 @@ def test_seed_from_masked_dir_loads_normalized_case_and_is_idempotent(tmp_path: 
     first_summary = seed_from_masked_dir(db_path, MASKED_DIR)
     second_summary = seed_from_masked_dir(db_path, MASKED_DIR)
 
-    assert first_summary.transactions == 5
-    assert first_summary.device_logs == 7
-    assert first_summary.chargebacks == 1
-    assert first_summary.documents == 7
-    assert first_summary.cases == 1
-    assert first_summary.merchant_profiles == 2
-    assert first_summary.audit_logs >= 2
+    assert first_summary.transactions == 18
+    assert first_summary.device_logs == 24
+    assert first_summary.chargebacks == 4
+    assert first_summary.documents == 19
+    assert first_summary.cases == 4
+    assert first_summary.merchant_profiles == 4
+    assert first_summary.audit_logs >= 4
     assert second_summary == first_summary
 
     conn = connect_db(db_path)
@@ -137,7 +137,8 @@ def test_fts5_search_and_metadata_filters(tmp_path: Path) -> None:
             actor_role="dispute_analyst",
             doc_type="policy",
         )
-        assert [hit.doc_id for hit in policy_hits] == ["POL-07"]
+        assert policy_hits
+        assert policy_hits[0].doc_id == "POL-07"
         assert policy_hits[0].untrusted_data is False
 
         complaint_hits = repo.search_documents_fts(
@@ -253,7 +254,7 @@ def test_vector_toggle_keeps_fts5_and_operational_store_working(tmp_path: Path) 
     try:
         repo = OperationalRepository(conn, vector_enabled=False)
         assert repo.is_vector_available() is False
-        assert len(repo.list_transactions()) == 5
+        assert len(repo.list_transactions()) == 18
         hits = repo.search_documents_fts("delivery proof", actor_role="fraud_analyst")
         assert any(hit.doc_id == "EV-0412" for hit in hits)
     finally:

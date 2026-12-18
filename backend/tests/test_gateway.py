@@ -405,7 +405,7 @@ def test_search_embedding_provider_routes_through_gateway_and_respects_budget(
         provider = OpenAIEmbeddingProvider(gateway=gw)
 
         sync_summary = sync_vector_index(repo, provider)
-        assert sync_summary.indexed == 7
+        assert sync_summary.indexed == 19
         assert len(fake_client.embeddings.calls) == 1
 
         # First search fits in remaining budget (actual sync cost was < $0.001 + $0.02 reserve < $0.025).

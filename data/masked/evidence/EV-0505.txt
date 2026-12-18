@@ -1,0 +1,5 @@
+Merchant Order Record - EV-0505
+Order: ORD-9380   Txn: T15   Item: 27-inch IPS Monitor   Price: 12500 INR
+Placed: 2026-12-01 10:15   Ship-to: PS-D6C8, ADDR-860D (Hyderabad 500xxx)
+Customer: PS-D6C8, ps-d6c8@pseudonym.invalid, PH-D136
+Card: TKN-A5CF (BIN 453288, last4 5504)

@@ -307,8 +307,9 @@ def test_ground_truth_independence() -> None:
         score_results={r.txn_id: r for r in stripped_scores},
     )
     assert orig_rings == stripped_rings
-    assert len(stripped_rings) == 1
-    assert stripped_rings[0].transaction_ids == ["T1", "T2", "T3", "T4", "T5"]
+    assert len(stripped_rings) == 3
+    r03_ring = next(r for r in stripped_rings if "T1" in r.transaction_ids)
+    assert r03_ring.transaction_ids == ["T1", "T2", "T3", "T4", "T5"]
 
 
 def test_indirect_label_leakage_detection_without_gt_cases(tmp_path: Path) -> None:
@@ -317,11 +318,12 @@ def test_indirect_label_leakage_detection_without_gt_cases(tmp_path: Path) -> No
     try:
         clean_repo = OperationalRepository(clean_conn)
         clean_summary = run_scoring_on_repo(clean_repo)
-        assert clean_summary.detected_rings == 1
-        assert clean_summary.rings[0].transaction_ids == ["T1", "T2", "T3", "T4", "T5"]
-        assert clean_summary.rings[0].shared_devices == ["D-7F3A91"]
-        assert clean_summary.rings[0].shared_subnets == ["SN-B44F"]
-        assert clean_summary.rings[0].merchant_ids == ["M-20431", "M-20977"]
+        assert clean_summary.detected_rings == 3
+        clean_r03 = next(r for r in clean_summary.rings if "T1" in r.transaction_ids)
+        assert clean_r03.transaction_ids == ["T1", "T2", "T3", "T4", "T5"]
+        assert clean_r03.shared_devices == ["D-7F3A91"]
+        assert clean_r03.shared_subnets == ["SN-B44F"]
+        assert clean_r03.merchant_ids == ["M-20431", "M-20977"]
     finally:
         clean_conn.close()
 
@@ -333,9 +335,10 @@ def test_indirect_label_leakage_detection_without_gt_cases(tmp_path: Path) -> No
         seeded_repo = OperationalRepository(seeded_conn)
         seeded_summary = run_scoring_on_repo(seeded_repo)
         # Scoring must ignore loader-created CASE-R03 (ground_truth_seed) and reconcile operationally.
-        assert seeded_summary.detected_rings == 1
-        assert seeded_summary.rings[0].case_id != "CASE-R03"
-        assert seeded_summary.rings[0].case_id == clean_summary.rings[0].case_id
+        assert seeded_summary.detected_rings == 3
+        seeded_r03 = next(r for r in seeded_summary.rings if "T1" in r.transaction_ids)
+        assert seeded_r03.case_id != "CASE-R03"
+        assert seeded_r03.case_id == clean_r03.case_id
     finally:
         seeded_conn.close()
 
@@ -365,10 +368,12 @@ def test_neutral_case_reconciliation(tmp_path: Path) -> None:
 
         repo = OperationalRepository(conn)
         summary = run_scoring_on_repo(repo)
-        assert summary.detected_rings == 1
-        assert summary.rings[0].case_id == "CASE-NEUTRAL-01"
-        assert summary.rings[0].transaction_ids == ["T1", "T2", "T3", "T4", "T5"]
-        assert summary.lifecycle_decisions[0].action == "growth"
+        assert summary.detected_rings == 3
+        r03_ring = next(r for r in summary.rings if "T1" in r.transaction_ids)
+        assert r03_ring.case_id == "CASE-NEUTRAL-01"
+        assert r03_ring.transaction_ids == ["T1", "T2", "T3", "T4", "T5"]
+        r03_decision = next(d for d in summary.lifecycle_decisions if d.case_id == "CASE-NEUTRAL-01")
+        assert r03_decision.action == "growth"
 
         events = repo.list_case_lifecycle_events(case_id="CASE-NEUTRAL-01")
         assert len(events) == 1
@@ -592,8 +597,8 @@ def test_ring_detection_and_display_graph_separation(tmp_path: Path) -> None:
     try:
         repo = OperationalRepository(conn)
         summary = run_scoring_on_repo(repo)
-        assert summary.detected_rings == 1
-        ring = summary.rings[0]
+        assert summary.detected_rings == 3
+        ring = next(r for r in summary.rings if "T1" in r.transaction_ids)
         assert ring.transaction_ids == ["T1", "T2", "T3", "T4", "T5"]
         assert ring.shared_devices == ["D-7F3A91"]
         assert ring.shared_subnets == ["SN-B44F"]
@@ -840,15 +845,15 @@ def test_atomic_persistence_and_idempotency(tmp_path: Path, monkeypatch: pytest.
         first = run_scoring_on_repo(repo, now_iso="2026-11-10T10:00:00Z")
         second = run_scoring_on_repo(repo, now_iso="2026-11-10T10:05:00Z")
 
-        assert first.scored_transactions == 5
+        assert first.scored_transactions == 18
         assert second.scored_transactions == 0
-        assert second.skipped_existing_scores == 5
-        assert second.lifecycle_decisions[0].action == "unchanged"
+        assert second.skipped_existing_scores == 18
+        assert all(d.action == "unchanged" for d in second.lifecycle_decisions)
 
-        assert conn.execute("SELECT COUNT(*) FROM transaction_score_history").fetchone()[0] == 5
-        assert conn.execute("SELECT COUNT(*) FROM cases").fetchone()[0] == 1
-        assert conn.execute("SELECT COUNT(*) FROM ring_registry").fetchone()[0] == 1
-        assert conn.execute("SELECT COUNT(*) FROM case_lifecycle_events").fetchone()[0] == 1
+        assert conn.execute("SELECT COUNT(*) FROM transaction_score_history").fetchone()[0] == 18
+        assert conn.execute("SELECT COUNT(*) FROM cases").fetchone()[0] == 3
+        assert conn.execute("SELECT COUNT(*) FROM ring_registry").fetchone()[0] == 3
+        assert conn.execute("SELECT COUNT(*) FROM case_lifecycle_events").fetchone()[0] == 3
         assert (
             conn.execute(
                 "SELECT COUNT(*) FROM audit_logs WHERE event_type = 'SCORING_RUN'"
@@ -917,6 +922,6 @@ def test_reconcile_rings_standalone_unit() -> None:
     txns, _, cbs = _load_masked_transactions_only()
     candidates = detect_rings(txns, chargebacks=cbs)
     rings, decisions = reconcile_rings(candidates, [], now_iso="2026-11-10T10:00:00Z")
-    assert len(rings) == 1
-    assert decisions[0].action == "created"
-    assert rings[0].case_id.startswith("CASE-RING-")
+    assert len(rings) == 3
+    assert all(d.action == "created" for d in decisions)
+    assert all(r.case_id.startswith("CASE-RING-") for r in rings)

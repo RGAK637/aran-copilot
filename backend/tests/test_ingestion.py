@@ -20,30 +20,33 @@ RAW_DIR = Path(__file__).resolve().parents[2] / "data" / "raw"
 
 def test_extract_transactions_csv() -> None:
     txns = extract_transactions(RAW_DIR / "transactions.csv")
-    assert len(txns) == 5
-    assert [t.txn_id for t in txns] == ["T1", "T2", "T3", "T4", "T5"]
+    assert len(txns) == 18
+    assert [t.txn_id for t in txns[:5]] == ["T1", "T2", "T3", "T4", "T5"]
     assert txns[0].payment_method == "card"
     assert txns[2].payment_method == "upi"
     assert txns[4].payment_method == "wallet"
-    assert all(t.gt_ring_id == "R-03" for t in txns)
+    assert all(t.gt_ring_id == "R-03" for t in txns[:5])
+    assert {t.gt_ring_id for t in txns if t.gt_ring_id} == {"R-03", "R-04", "R-05"}
+    assert all(t.gt_ring_id == "" for t in txns[14:])
 
 
 def test_extract_device_logs_jsonl() -> None:
     logs = extract_device_logs(RAW_DIR / "device_ip_logs.jsonl")
-    assert len(logs) == 7
+    assert len(logs) == 24
     assert logs[0].device_id == "D-7F3A91"
     assert logs[0].fingerprint == "fp-3c9e-7a21-e90b"
-    assert logs[-1].device_id == "D-19BB02"
+    assert any(log.device_id == "D-19BB02" for log in logs)
 
 
 def test_extract_chargebacks_csv() -> None:
     cbs = extract_chargebacks(RAW_DIR / "chargebacks.csv")
-    assert len(cbs) == 1
+    assert len(cbs) == 4
     cb = cbs[0]
     assert cb.dispute_id == "CB-77812"
     assert cb.txn_id == "T1"
     assert cb.reason_code == "RC-13.1"
     assert cb.evidence_refs == ["EV-0412", "EV-0413", "EV-0414"]
+    assert [c.dispute_id for c in cbs] == ["CB-77812", "CB-88104", "CB-88219", "CB-88305"]
 
 
 def test_extract_eml_complaint() -> None:
@@ -113,10 +116,10 @@ def test_load_raw_bundle_with_ocr_stub_when_binary_missing(monkeypatch: pytest.M
         )
 
     bundle = load_raw_bundle(RAW_DIR)
-    assert len(bundle.transactions) == 5
-    assert len(bundle.device_logs) == 7
-    assert len(bundle.chargebacks) == 1
-    assert len(bundle.documents) == 5
+    assert len(bundle.transactions) == 18
+    assert len(bundle.device_logs) == 24
+    assert len(bundle.chargebacks) == 4
+    assert len(bundle.documents) == 15
     policy_docs = [d for d in bundle.documents if d.doc_type == "policy"]
-    assert len(policy_docs) == 1
-    assert policy_docs[0].untrusted_data is False
+    assert len(policy_docs) == 2
+    assert all(doc.untrusted_data is False for doc in policy_docs)
