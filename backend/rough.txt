@@ -1,0 +1,136 @@
+Here is the clean step-by-step order for building the **Copilot Backend**, starting with the foundation everything else reads from:
+
+1. **Operational SQLite Store (`backend/app/store/`)** ← **Recommended next**
+   - Creates `data/aranpay.db` (`transactions`, `device_logs`, `chargebacks`, `documents` + `docs_fts`, `cases`, `merchant_profiles`, `approvals`, `audit_logs`, `copilot_sessions`).
+   - Loads **strictly from `data/masked/`** (never reads `data/raw/` or `data/vault.db`).
+   - Includes a restricted internal fraud note (`restricted=1`) so RBAC negative tests work later.
+2. **Fraud Scoring & Ring Graph (`backend/app/scoring/`)**
+   - Rules + `scikit-learn` `LogisticRegression` producing `fraud_score` + reason codes (100% independent of LLM).
+   - `NetworkX` entity graph linking `T1`–`T5` via `D-7F3A91` + `SN-B44F` across `M-20431` & `M-20977` into `CASE-R03` (while keeping `D-19BB02` / `SN-3368` separate).
+3. **Hybrid Search (`backend/app/search/`)**
+   - SQLite `FTS5` (BM25) + `sqlite-vec` (`text-embedding-3-small`) + `RRF` (`k=60`) with metadata & RBAC filters, plus automatic BM25-only fallback when vector search is off.
+4. **Privileged Actions & Dual Approval (`backend/app/approvals/`)**
+   - Enforces `POL-07` (fraud sign-off for ring-linked disputes, second approver above 20,000 INR, no self-approval, idempotency keys, simulator execution, and `audit_logs`).
+5. **LangGraph + GPT-6 Luna Copilot (`backend/app/copilot/`)**
+   - Case-scoped memory, masked lookup/search/proposal tools, prompt-injection isolation, citation + abstention behaviour, pre/post-LLM leakage gate, and degraded-mode fallback on LLM outage.
+6. **FastAPI Endpoints (`backend/app/main.py`)**
+   - Exposes all routes for the React Analyst Console UI (which we build right after).
+
+Bonus Step — Centralized AI Gateway (backend/app/gateway/) — Done
+Unified .env settings & placeholder key check, Decimal cost calculation (gpt-6-luna, embeddings, AI_PRICING_JSON), unknown-model budget protection, atomic BEGIN IMMEDIATE budget reservation, invocation_id deduplication, tracing_guard (LangSmith suppression on sensitive calls), pre/post leakage gates, and RBAC on usage telemetry.
+Verified by test_gateway.py.
+
+Want me to build **1. Operational SQLite Store (`backend/app/store/`)** + its unit tests is done 
+now Fraud Scoring & Ring Graph (`backend/app/scoring/`) is also done
+Hybrid Search (`backend/app/search/`)need to plan
+Privileged Actions & Dual Approval
+
+
+
+trade off
+
+So you have two possible implementation depths:
+- Minimum required: A case-scoped dispute copilot with tool calling, hybrid search, citations and abstention.
+- Your planned advanced implementation: Four specialist agents coordinated by LangGraph.
+
+I recommend proceeding with the four-agent design since that's the architecture you've planned.
+
+My final recommendation: Four specialist agents, one LangGraph supervisor, shared typed state, structured handoffs, and controlled Python tools. No MCP.
+
+
+
+
+so if something new comes in raw what do i do?
+
+tell me in short
+
+Whenever new files or rows are added to data/raw/, just run these two commands in order from backend/:
+
+
+  
+Extract, mask, and update data/masked/ + data/vault.db:
+  
+powershell
+.venv\Scripts\python.exe -m app.ingestion.pipeline
+
+  
+
+  
+Load the new masked outputs into data/aranpay.db:
+  
+powershell
+.venv\Scripts\python.exe -m app.store
+
+  
+
+  
+
+(If you also want to rebuild the vector embeddings later once Step 3 search/ is built, you'll run the search indexer right after step 2.)
+
+
+4. Remaining Issue & Options to Unblock test_scoring.py
+
+Because tests/test_scoring.py could not import sklearn.linear_model.LogisticRegression under this host's Windows Application Control policy, the 17 new tests in test_scoring.py have not executed yet.
+
+Two clean options to unblock execution on this Windows host:
+
+Policy / Environment fix: Allow .venv\Lib\site-packages\sklearn\**\*.pyd under Windows Application Control (or run backend tests in WSL2 / Linux container where scikit-learn wheels load without Windows Smart App Control).
+Pure-NumPy fallback on ImportError: Keep sklearn.linear_model.LogisticRegression as the primary path in scorer.py and add a deterministic pure-NumPy L2 logistic regression fallback (since numpy and networkx both import cleanly here) only when sklearn.linear_model raises an ImportError due to DLL blocking—tagging model_version accordingly.
+
+
+
+
+Ran check pyvenv.cfg and code references to AranPay
+Ran check git root and target folder existence
+Ran rename AranPay folder to aran-colipot · Exited with code 1
+Ran check processes running from AranPay directory
+Ran attempt directory rename via cmd ren · Exited with code 1
+Ran check directory rename capability in workspace
+
+Unable to rename `C:\Users\rgak2\Desktop\poc\AranPay` to `aran-colipot` right now because Windows returned `Access is denied` (`Rename-Item` / `cmd /c ren`) on `C:\Users\rgak2\Desktop\poc\AranPay`, while renaming a test directory inside `C:\Users\rgak2\Desktop\poc` succeeded.
+
+This indicates an active file or directory handle is locking `C:\Users\rgak2\Desktop\poc\AranPay` (such as open editor tabs/language servers for `AranPay\backend\app\config.py` and `AranPay\.env`, or a terminal whose working directory is inside `AranPay`).
+
+### How to Rename It Cleanly
+1. Close any open editor tabs/windows, terminals, or file watchers inside `C:\Users\rgak2\Desktop\poc\AranPay`.
+2. From `C:\Users\rgak2\Desktop\poc`, run:
+   ```powershell
+   Rename-Item -Path "C:\Users\rgak2\Desktop\poc\AranPay" -NewName "aran-colipot"
+   ```
+3. Reopen the workspace from `C:\Users\rgak2\Desktop\poc\aran-colipot`, then run `uv sync` (or `.venv\Scripts\python.exe -m pytest -v`) in `backend\` in case any `.venv\Scripts\*.exe` launchers cached the old folder path.
+
+
+
+
+How communication works — an example
+
+Suppose an analyst asks:
+Is CASE-R03 a fraud ring, and are there any related disputes?
+
+The workflow could be:
+1. Supervisor receives the request
+   
+   Identifies the case ID and determines that fraud and ring investigation are needed.
+2. Fraud Triage Agent
+   
+   Retrieves transaction scores and rule-based reason codes. Returns a structured fraud assessment.
+3. Ring Investigation Agent
+   
+   Examines shared devices, subnets and transaction relationships. Returns ring evidence and related entities.
+4. Supervisor updates shared case context
+   
+   Stores the findings in the current LangGraph state.
+5. Dispute Agent
+   
+   Finds related disputes, retrieves evidence using hybrid search and prepares a cited summary or representment draft.
+6. Supervisor produces the final answer
+   
+   Combines the findings, includes citations and states where evidence is insufficient.
+
+
+
+   challenges 
+
+   Ran the full backend suite with pytest -v: 66 passed, 1 failed (67 collected). All scoring tests passed, including the NumPy fallback test. The sole failure is test_security_masking.py, test_mask_raw_bundle_consistent_tokens_and_zero_leaks: its leakage assertion reports payload[19] matched seeded sensitive value. The test output does not identify which value matched. No code changes were made.
+
+Found it: the failing hit is a false positive from the timestamp, not a CVV field leaking. collect_known_sensitive_values() includes 3-digit CVVs, and find_leaks() flags any forbidden value of length 3 or more wherever it appears as a substring. A generated SECRET_DETECTED event’s ts_utc happened to contain the same digit sequence as transaction[1].cvv; I reproduced this collision. Because the timestamp is generated dynamically, the test can fail intermittently. The fix should make short CVV checks field-aware or otherwise avoid treating arbitrary timestamp digit substrings as CVV leaks.

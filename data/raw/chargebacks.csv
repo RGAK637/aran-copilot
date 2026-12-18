@@ -1,0 +1,2 @@
+dispute_id,txn_id,network,pan,cardholder_name,reason_code,reason_desc,amount_inr,received_at,due_at,status,evidence_refs
+CB-77812,T1,CARDNET-X,4532 0134 2287 4417,Rahul Kumar,RC-13.1,Goods not received,24000,2026-11-19T10:00:00Z,2026-11-29T23:59:00Z,open,EV-0412|EV-0413|EV-0414

@@ -1,0 +1,2 @@
+dispute_id,txn_id,network,card_token,bin,last4,cardholder_token,reason_code,reason_desc,amount_inr,received_at,due_at,status,evidence_refs
+CB-77812,T1,CARDNET-X,TKN-2421,453201,4417,PS-5200,RC-13.1,Goods not received,24000,2026-11-19T10:00:00Z,2026-11-29T23:59:00Z,open,EV-0412|EV-0413|EV-0414

@@ -1,0 +1,7 @@
+{"ts": "2026-11-10T08:31:58Z", "device_id": "D-7F3A91", "fingerprint": "fp-e407-masked", "ip_token": "IP-837CB8", "subnet_token": "SN-B44F", "event": "login", "customer_id": "CU-1001", "txn_id": ""}
+{"ts": "2026-11-10T08:32:09Z", "device_id": "D-7F3A91", "fingerprint": "", "ip_token": "IP-837CB8", "subnet_token": "SN-B44F", "event": "checkout", "customer_id": "CU-1001", "txn_id": "T1"}
+{"ts": "2026-11-10T08:40:51Z", "device_id": "D-7F3A91", "fingerprint": "", "ip_token": "IP-142E87", "subnet_token": "SN-B44F", "event": "checkout", "customer_id": "CU-1002", "txn_id": "T2"}
+{"ts": "2026-11-10T08:44:30Z", "device_id": "D-7F3A91", "fingerprint": "", "ip_token": "IP-837CB8", "subnet_token": "SN-B44F", "event": "upi_payee_add", "customer_id": "CU-1003", "txn_id": "T3"}
+{"ts": "2026-11-10T08:47:02Z", "device_id": "D-7F3A91", "fingerprint": "", "ip_token": "IP-ECB047", "subnet_token": "SN-B44F", "event": "checkout", "customer_id": "CU-1004", "txn_id": "T4"}
+{"ts": "2026-11-10T09:02:31Z", "device_id": "D-7F3A91", "fingerprint": "", "ip_token": "IP-837CB8", "subnet_token": "SN-B44F", "event": "checkout", "customer_id": "CU-1005", "txn_id": "T5"}
+{"ts": "2026-11-12T19:10:00Z", "device_id": "D-19BB02", "fingerprint": "", "ip_token": "IP-D38752", "subnet_token": "SN-3368", "event": "login", "customer_id": "CU-1001", "txn_id": ""}

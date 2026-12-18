@@ -1,0 +1,6 @@
+txn_id,timestamp_utc,amount_inr,payment_method,pan,cvv,expiry,upi_id,wallet_id,customer_id,customer_name,customer_phone,customer_email,merchant_id,device_id,ip_address,fraud_score,gt_ring_id
+T1,2026-11-10T08:32:11Z,24000,card,4532 0134 2287 4417,512,08/29,,,CU-1001,Rahul Kumar,+91 98450 11234,rahul.k@mailbox.example,M-20431,D-7F3A91,103.21.44.187,0.91,R-03
+T2,2026-11-10T08:41:03Z,18500,card,4532 0198 7715 0932,331,11/28,,,CU-1002,Priya Nair,+91 98841 20932,priya.nair@mailbox.example,M-20977,D-7F3A91,103.21.44.201,0.94,R-03
+T3,2026-11-10T08:44:52Z,31200,upi,,,,amit.shah@examplebank,,CU-1003,Amit Shah,+91 99001 55321,amit.shah@mailbox.example,M-20431,D-7F3A91,103.21.44.187,0.88,R-03
+T4,2026-11-10T08:47:19Z,9800,card,4532 1234 5678 6610,745,03/30,,,CU-1004,Neha Joshi,+91 97300 66610,neha.j@mailbox.example,M-20977,D-7F3A91,103.21.44.233,0.90,R-03
+T5,2026-11-10T09:02:40Z,27600,wallet,,,,,WAL-99124401,CU-1005,Vikram Rao,+91 90080 44123,vikram.rao@mailbox.example,M-20431,D-7F3A91,103.21.44.187,0.86,R-03

@@ -1,0 +1,1 @@
+"""AranPay backend application package."""

@@ -1,0 +1,4 @@
+Merchant Support Note - EV-0414
+2026-11-10 order held for risk review. Released 2026-11-11 after OTP check.
+2026-11-18 customer called, agent confirmed delivery date from courier record.
+Agent note: portal key [REDACTED_SECRET]

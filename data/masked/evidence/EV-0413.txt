@@ -1,0 +1,5 @@
+Merchant Order Record - EV-0413
+Order: ORD-8841   Txn: T1   Item: Smartphone 128GB   Price: 24000 INR
+Placed: 2026-11-10 08:32   Ship-to: PS-3580, ADDR-F74B (Pune 411xxx)
+Customer: PS-5200, ps-5200@pseudonym.invalid, PH-9CC9
+Card: TKN-2421 (BIN 453201, last4 4417)

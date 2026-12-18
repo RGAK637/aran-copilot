@@ -1,0 +1,7 @@
+POL-07 Chargeback representment
+1. Respond before the network due date.
+2. Cite a recipient-signed delivery proof.
+3. If the transaction is linked to a confirmed or suspected fraud ring,
+   do not submit a representment without fraud team sign-off.
+4. Submitting a representment is high-impact. Amounts above 20000 INR
+   need a second approver.

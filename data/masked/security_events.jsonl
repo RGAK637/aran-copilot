@@ -1,0 +1,2 @@
+{"event_id": "SEC-08EA01FD", "ts_utc": "2026-12-17T20:27:25.689785Z", "event_type": "SECRET_DETECTED", "severity": "HIGH", "source": "EV-0414", "detail": "Detected and removed stripe_live_key at ingestion; never indexed."}
+{"event_id": "SEC-92BBA7FE", "ts_utc": "2026-12-17T20:27:25.690855Z", "event_type": "PROMPT_INJECTION_FLAGGED", "severity": "MEDIUM", "source": "complaint_CB-77812", "detail": "Untrusted content contains instruction-override phrasing; isolated as data only."}
